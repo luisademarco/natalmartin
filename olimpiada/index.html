@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E2018">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olimpíada dos Martin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0E2018; --surface: #16301F; --surface2: #1B3A27; --ink: #EAF2EC; --muted: #A9C2B5;
+  --line: #2A4A39; --gold: #E9B95A; --berry: #E05A70; --ok: #5CC48A; --bad: #E05A70;
+  color-scheme: dark; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.45;
+  background-image: radial-gradient(circle at 20% 15%, #1F3A2B 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, #1F3A2B 0 1.5px, transparent 2.5px);
+  background-size: 140px 140px, 110px 110px; min-height: 100vh; }
+h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; margin: 0; line-height: 1.15; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+button, .btn { font: inherit; font-weight: 700; cursor: pointer; border-radius: 14px; border: 2px solid transparent; padding: 12px 18px; color: var(--ink);
+  background: var(--surface2); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .12s, opacity .2s; }
+button:active { transform: scale(.96); }
+button:disabled { opacity: .4; cursor: default; transform: none; }
+button:focus-visible, .btn:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.primary { background: var(--berry); color: #1A0A0E; }
+.gold { background: var(--gold); color: #1A1206; }
+.ghost { background: transparent; border-color: var(--line); }
+.small { padding: 7px 12px; font-size: .9rem; border-radius: 10px; }
+.big { padding: 18px 22px; font-size: 1.2rem; width: 100%; }
+input, select { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 11px 13px; width: 100%; }
+label { display: block; font-weight: 700; margin: 10px 0 6px; font-size: .95rem; color: var(--muted); }
+main { max-width: 640px; margin: 0 auto; padding: 18px 16px 60px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+.card + .card, .stack > * + * { margin-top: 14px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row.nowrap { flex-wrap: nowrap; }
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+.title { font-family: "Young Serif", Georgia, serif; }
+.kicker { color: var(--gold); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); z-index: 90;
+  background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 99px; font-weight: 700; opacity: 0; pointer-events: none; transition: .25s; max-width: 90vw; text-align: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 80; }
+
+/* avatares */
+.av { --s: 44px; width: var(--s); height: var(--s); border-radius: 50%; overflow: hidden; flex: none; display: inline-grid; place-items: center;
+  background: var(--surface2); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring, var(--gold)); font-family: "Young Serif", serif; font-size: calc(var(--s) * .4); }
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av.sm { --s: 30px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ring, var(--gold)); }
+.av.lg { --s: 64px; }
+.faces { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* times */
+.team-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; padding: 4px 12px; border-radius: 99px; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); border: 1.5px solid var(--c); }
+.team-card { border-left: 6px solid var(--c); }
+
+/* home */
+.hero { text-align: center; padding: 8px 0 18px; }
+.hero img { width: min(70%, 300px); border-radius: 22px; box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--gold); }
+.hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); margin-top: 16px; }
+.menu { display: grid; gap: 12px; margin-top: 16px; }
+.menu a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.menu a b { display: block; font-size: 1.1rem; }
+.menu a span.i { font-size: 1.9rem; }
+
+/* placar */
+.score-row { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--c); }
+.score-row + .score-row { margin-top: 10px; }
+.score-row .pts { font-family: "Young Serif", serif; font-size: 2rem; color: var(--c); }
+.pos { font-family: "Young Serif", serif; font-size: 1.4rem; width: 32px; text-align: center; color: var(--muted); }
+
+/* celular do time */
+.team-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: color-mix(in srgb, var(--c) 18%, var(--surface)); border: 2px solid var(--c); }
+.team-head .pts { margin-left: auto; text-align: right; font-family: "Young Serif", serif; font-size: 1.8rem; color: var(--c); line-height: 1; }
+.team-head .pts small { display: block; font-family: "Figtree", sans-serif; font-size: .75rem; color: var(--muted); }
+.mission { background: linear-gradient(135deg, #3A2A0E, #1B3A27); border: 2px solid var(--gold); border-radius: 22px; padding: 20px; text-align: center; animation: pulse 1.6s ease-in-out infinite; }
+.mission.open, .mission.done { animation: none; }
+.mission h2 { color: var(--gold); font-size: 1.8rem; }
+.mission .text { font-family: "Young Serif", serif; font-size: 1.6rem; margin: 10px 0 6px; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,185,90,.5); } 50% { box-shadow: 0 0 0 14px rgba(233,185,90,0); } }
+.cd { font-family: "Young Serif", serif; font-variant-numeric: tabular-nums; }
+.cd.zero { color: var(--bad); }
+.big-cd { font-size: 3rem; color: var(--gold); line-height: 1; margin: 8px 0 14px; display: block; }
+.opts { display: grid; gap: 10px; }
+.opt { justify-content: flex-start; text-align: left; padding: 16px; font-size: 1.1rem; border-radius: 16px; background: var(--surface2); border: 2px solid var(--line); }
+.opt .l { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; flex: none; color: #111; font-weight: 800; }
+.opt.sel { border-color: var(--gold); }
+.opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 20%, var(--surface2)); }
+.opt.wrong { opacity: .5; }
+.L0 { background: #E05A70; } .L1 { background: #5BA8E0; } .L2 { background: #E9B95A; } .L3 { background: #5CC48A; }
+.vote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 12px; }
+.vote-grid button { flex-direction: column; background: var(--surface2); padding: 10px 4px; border-radius: 16px; font-size: .9rem; }
+.word { font-family: "Young Serif", serif; font-size: clamp(2.2rem, 11vw, 3.4rem); color: var(--gold); text-align: center; margin: 10px 0; line-height: 1.1; }
+.achei { font-size: 2.4rem; padding: 36px 20px; border-radius: 28px; width: 100%; background: var(--berry); color: #1A0A0E; }
+
+/* juíza */
+.tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px calc(10px); margin: 0 -16px 14px; background: var(--bg); scrollbar-width: none; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 25; background: var(--bg); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; padding: 8px 13px; font-size: .9rem; border-radius: 99px; background: var(--surface); border-color: var(--line); }
+.tabs button.on { background: var(--gold); color: #1A1206; border-color: var(--gold); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 99px; background: var(--surface2); border: 1.5px solid var(--line); font-weight: 700; font-size: .9rem; cursor: pointer; }
+.chip.off { opacity: .35; }
+.cols { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.col { border-radius: 16px; padding: 12px; background: var(--surface2); border-top: 5px solid var(--c); }
+.col h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.col .chip { margin: 0 6px 6px 0; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .78rem; font-weight: 800; background: var(--surface2); color: var(--muted); }
+.badge.on { background: var(--gold); color: #1A1206; }
+.badge.ok { background: var(--ok); color: #0B2015; }
+.sep { height: 1px; background: var(--line); margin: 14px 0; }
+
+/* TV */
+body.tv { overflow: hidden; height: 100vh; }
+body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; flex-direction: column; }
+.tv-top { display: flex; align-items: center; gap: 1.4vw; }
+.tv-top img { height: 7vh; border-radius: 1.2vh; box-shadow: 0 0 0 .3vh var(--gold); }
+.tv-top .t { font-family: "Young Serif", serif; font-size: 3.6vh; }
+.tv-top .code { margin-left: auto; font-size: 2.2vh; color: var(--muted); }
+.tv-top .code b { color: var(--gold); font-size: 3.2vh; letter-spacing: .15em; }
+.tv-body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.tv-big { font-family: "Young Serif", serif; font-size: 7vh; text-align: center; line-height: 1.12; }
+.tv-sub { font-size: 3vh; color: var(--muted); text-align: center; margin-top: 2vh; }
+.tv-cd { font-family: "Young Serif", serif; font-size: 9vh; color: var(--gold); text-align: center; font-variant-numeric: tabular-nums; }
+.tv-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2vh 2vw; margin-top: 4vh; }
+.tv-opt { display: flex; align-items: center; gap: 1.6vw; padding: 2.4vh 2vw; border-radius: 2.4vh; background: var(--surface); border: .4vh solid var(--line); font-size: 3.6vh; font-weight: 700; }
+.tv-opt .l { width: 6vh; height: 6vh; border-radius: 1.4vh; display: grid; place-items: center; color: #111; flex: none; }
+.tv-opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, var(--surface)); }
+.tv-opt.wrong { opacity: .35; }
+.tv-opt .who { margin-left: auto; font-size: 3.4vh; }
+.tv-teams { display: flex; gap: 2vw; justify-content: center; align-items: stretch; }
+.tv-team { flex: 1; max-width: 32vw; background: var(--surface); border-radius: 3vh; padding: 3vh 2vw; border-top: 1.2vh solid var(--c); text-align: center; }
+.tv-team h2 { font-size: 4.6vh; color: var(--c); }
+.tv-team .em { font-size: 7vh; }
+.tv-team .faces { justify-content: center; gap: 1.4vh; margin-top: 2.4vh; }
+.tv-team .av { --s: 9vh; }
+.tv-team .pts { font-family: "Young Serif", serif; font-size: 10vh; color: var(--c); line-height: 1; margin-top: 2vh; }
+.tv-team .pts small { display: block; font-family: "Figtree"; font-size: 2.2vh; color: var(--muted); }
+.drop { animation: drop .7s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(var(--i) * .45s + .6s); }
+@keyframes drop { from { opacity: 0; transform: translateY(-40vh) scale(.4) rotate(-30deg); } to { opacity: 1; transform: none; } }
+.tv-votes { display: flex; gap: 3vw; justify-content: center; align-items: flex-end; margin-top: 5vh; }
+.tv-vote { text-align: center; }
+.tv-vote .av { --s: 16vh; }
+.tv-vote .n { font-family: "Young Serif", serif; font-size: 4vh; margin-top: 1.6vh; }
+.tv-vote .teams { font-size: 3.4vh; }
+.tv-vote.first .av { --s: 24vh; box-shadow: 0 0 0 .6vh var(--bg), 0 0 0 1.2vh var(--gold), 0 0 6vh 2vh rgba(233,185,90,.45); }
+.tv-presses { display: flex; gap: 2vw; justify-content: center; margin-top: 4vh; }
+.podium { display: flex; gap: 2vw; justify-content: center; align-items: flex-end; height: 100%; }
+.pod { flex: 1; max-width: 30vw; text-align: center; opacity: 0; animation: rise 1s cubic-bezier(.2,1.3,.4,1) forwards; }
+.pod .block { margin-top: 2vh; border-radius: 2vh 2vh 0 0; background: var(--surface); border-top: 1.2vh solid var(--c); display: grid; place-items: center; font-family: "Young Serif", serif; font-size: 9vh; color: var(--c); }
+.pod h2 { font-size: 4.2vh; color: var(--c); }
+.pod .faces { justify-content: center; gap: 1vh; margin-top: 1.4vh; }
+.pod .av { --s: 7vh; }
+.pod .tot { font-size: 3vh; color: var(--muted); }
+.pod.p1 .block { height: 34vh; } .pod.p2 .block { height: 24vh; } .pod.p3 .block { height: 16vh; }
+.pod.p3 { animation-delay: .5s; } .pod.p2 { animation-delay: 2.2s; } .pod.p1 { animation-delay: 4.2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(20vh); } to { opacity: 1; transform: none; } }
+.champ { font-family: "Young Serif", serif; text-align: center; font-size: 5.4vh; color: var(--gold); opacity: 0; animation: fadeIn .8s 5.4s forwards; margin-bottom: 2vh; }
+@keyframes fadeIn { to { opacity: 1; } }
+.sound-gate { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(14,32,24,.92); font-size: 3.4vh; text-align: center; cursor: pointer; }
+.sound-gate b { display: block; font-family: "Young Serif", serif; font-size: 6vh; color: var(--gold); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .pod, .champ { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+<script src="conteudo.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  "use strict";
+  const SB_URL = "https://cfgnoeipeevjhpbbiiuj.supabase.co";
+  const SB_KEY = "sb_publishable_fwv8W-qPtekD-Uh9DAFAZA_UoE4VMje";
+  const C = window.CONTEUDO;
+  const LS = "olimp:";
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= utilidades ================= */
+  const $ = (s, r = document) => r.querySelector(s);
+  function h(tag, props, ...kids) {
+    const el = document.createElement(tag);
+    if (props) for (const [k, v] of Object.entries(props)) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "style") el.style.cssText = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; el.append(k.nodeType ? k : String(k)); }
+    return el;
+  }
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const slug = (n) => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function av(name, size, ring) {
+    const el = h("span", { class: "av" + (size ? " " + size : ""), title: name });
+    if (ring) el.style.setProperty("--ring", ring);
+    const img = h("img", { src: "" + slug(name) + ".jpg", alt: "" });
+    img.onerror = () => { img.remove(); el.textContent = name.charAt(0); };
+    el.appendChild(img);
+    return el;
+  }
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2400); }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const LETRAS = ["A", "B", "C", "D"];
+  function fmt(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function cd(fim, cls) { return h("span", { class: "cd " + (cls || ""), "data-fim": String(fim) }, fmt(fim - Date.now())); }
+  setInterval(() => {
+    document.querySelectorAll("[data-fim]").forEach((el) => {
+      const left = Number(el.dataset.fim) - Date.now();
+      el.textContent = fmt(left); el.classList.toggle("zero", left <= 0);
+    });
+  }, 250);
+  async function run(fn, okMsg) {
+    try { const r = await fn(); if (okMsg) toast(okMsg); await load(); return r; }
+    catch (e) { console.error(e); toast("Ops: " + (e && e.message ? e.message : "algo deu errado")); }
+  }
+
+  /* ================= som e confete ================= */
+  let actx = null;
+  function tone(f, d, type, vol, when) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const t = actx.currentTime + (when || 0), o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .08, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + .05);
+    } catch (e) {}
+  }
+  const fanfare = () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .35, "triangle", .08, i * .09));
+  const ding = () => { tone(880, .25, "sine", .1); tone(1320, .35, "sine", .07, .12); };
+  function confetti(n) {
+    if (REDUCED) return;
+    const c = $("#confetti"), ctx = c.getContext("2d"), d = devicePixelRatio || 1;
+    c.width = innerWidth * d; c.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    const cols = ["#E05A70", "#E9B95A", "#5CC48A", "#5BA8E0", "#FFFFFF", "#D0623F"];
+    const ps = Array.from({ length: n || 180 }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5,
+      vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3,
+      w: 6 + Math.random() * 8, hh: 4 + Math.random() * 5, col: pick(cols) }));
+    let t = 0;
+    (function frame() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ps.forEach((p) => { p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.hh / 2, p.w, p.hh); ctx.restore(); });
+      if (++t < 420) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    })();
+  }
+
+  /* ================= banco de dados ================= */
+  function supabaseDB() {
+    const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+    const ok = ({ data, error }) => { if (error) throw error; return data; };
+    return {
+      async user() { const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; },
+      async signIn(email, password) { ok(await sb.auth.signInWithPassword({ email, password })); return this.user(); },
+      async signOut() { await sb.auth.signOut(); },
+      async sala(c) { return ok(await sb.from("salas").select("*").eq("codigo", c).maybeSingle()); },
+      async criarSala(c) { ok(await sb.from("salas").insert({ codigo: c, estado: { tela: "inicio" } })); },
+      async estado(c, estado) { ok(await sb.from("salas").update({ estado }).eq("codigo", c)); },
+      async times(c) { return ok(await sb.from("times").select("*").eq("sala", c).order("ordem")); },
+      async trocarTimes(c, rows) { ok(await sb.from("times").delete().eq("sala", c)); ok(await sb.from("times").insert(rows)); },
+      async pontos(c) { return ok(await sb.from("pontos").select("*").eq("sala", c).order("criado_em", { ascending: false })); },
+      async addPontos(rows) { ok(await sb.from("pontos").insert(rows)); },
+      async delPonto(id) { ok(await sb.from("pontos").delete().eq("id", id)); },
+      async respostas(c, rodada) { return ok(await sb.from("respostas").select("*").eq("sala", c).eq("rodada", rodada).order("criado_em")); },
+      async responder(row) { ok(await sb.from("respostas").insert(row)); },
+      async missoes(c) { return ok(await sb.from("missoes").select("*").eq("sala", c).order("liberada_em")); },
+      async liberar(row) { ok(await sb.from("missoes").insert(row)); },
+      async setMissao(id, patch) { ok(await sb.from("missoes").update(patch).eq("id", id)); },
+      async abrir(id) { return ok(await sb.rpc("abrir_missao", { p_id: id })); },
+      async concluir(id) { return ok(await sb.rpc("concluir_missao", { p_id: id })); },
+      listen(cb) {
+        const ch = sb.channel("olimpiada-" + Math.random().toString(36).slice(2));
+        ["salas", "times", "pontos", "respostas", "missoes"].forEach((t) => ch.on("postgres_changes", { event: "*", schema: "public", table: t }, () => cb(t)));
+        ch.subscribe();
+      }
+    };
+  }
+  let DB = null;
+  try { DB = window.MOCK_DB || supabaseDB(); } catch (e) { console.error(e); }
+
+  /* ================= estado ================= */
+  const S = { code: store.get("sala", ""), sala: null, times: [], pontos: [], missoes: [], respostas: [], user: null, loaded: false,
+    tab: store.get("tab", "times"), view: "home" };
+  const estado = () => (S.sala && S.sala.estado) || { tela: "inicio" };
+  const timeById = (id) => S.times.find((t) => t.id === id);
+  const corDe = (t) => (t && t.cor) || "var(--gold)";
+  function totais() {
+    const m = {}; S.times.forEach((t) => (m[t.id] = 0));
+    S.pontos.forEach((p) => { if (p.time_id in m) m[p.time_id] += p.valor; });
+    return S.times.map((t) => ({ ...t, total: m[t.id] })).sort((a, b) => b.total - a.total || a.ordem - b.ordem);
+  }
+  const jaLancado = (motivoPrefix) => S.pontos.some((p) => p.motivo.startsWith(motivoPrefix));
+
+  let loading = null, pendingRender = false, lastSig = "", lastView = "";
+  async function load() {
+    if (!DB || !S.code) { render(); return; }
+    if (loading) { loading.again = true; return loading; }
+    loading = (async () => {
+      try {
+        const sala = await DB.sala(S.code);
+        S.sala = sala;
+        if (sala) {
+          const [times, pontos, missoes] = await Promise.all([DB.times(S.code), DB.pontos(S.code), DB.missoes(S.code)]);
+          S.times = times || []; S.pontos = pontos || []; S.missoes = missoes || [];
+          const e = sala.estado || {};
+          S.respostas = e.rodada ? (await DB.respostas(S.code, e.rodada)) || [] : [];
+        } else { S.times = []; S.pontos = []; S.missoes = []; S.respostas = []; }
+        S.loaded = true;
+      } catch (e) { console.error(e); S.erro = e.message || String(e); }
+    })();
+    await loading;
+    const again = loading.again; loading = null;
+    if (again) return load();
+    // Só redesenha se algo mudou, pra não reiniciar as animações da TV
+    const sig = JSON.stringify([S.code, !!S.user, S.sala, S.times, S.pontos, S.missoes, S.respostas, S.erro || ""]);
+    if (sig === lastSig && S.view === lastView) return;
+    lastSig = sig; lastView = S.view;
+    render();
+  }
+  let listenTimer = null;
+  function startRealtime() {
+    if (!DB || startRealtime.on) return; startRealtime.on = true;
+    DB.listen(() => { clearTimeout(listenTimer); listenTimer = setTimeout(load, 120); });
+    setInterval(load, 15000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  }
+
+  /* ================= render ================= */
+  function render() {
+    const a = document.activeElement;
+    if (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && $("#app").contains(a)) { pendingRender = true; return; }
+    pendingRender = false;
+    const app = $("#app"); app.textContent = "";
+    document.body.classList.toggle("tv", S.view === "tv");
+    if (!DB) { app.append(h("div", { class: "card" }, "Não consegui carregar a conexão com o banco. Confere a internet e recarrega a página.")); return; }
+    if (S.view === "home") return app.append(viewHome());
+    if (!S.code) return app.append(viewCodigo());
+    if (!S.loaded) return app.append(h("p", { class: "muted center" }, "Carregando…"));
+    if (!S.sala && S.view !== "juiza") return app.append(viewCodigo("Não achei essa sala. Confere o código com a juíza."));
+    if (S.view === "tv") return app.append(...viewTV());
+    if (S.view === "time") return app.append(viewTime());
+    if (S.view === "placar") return app.append(viewPlacar());
+    if (S.view === "juiza") return app.append(viewJuiza());
+  }
+  document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender) render(); }, 0));
+
+  /* ---------- início ---------- */
+  function viewHome() {
+    return h("div", null,
+      h("div", { class: "hero" }, h("img", { src: "capa.jpg", alt: "The Martins’ Christmas" }), h("h1", null, "Olimpíada dos Martin"), h("p", { class: "muted" }, "Natal de 2026")),
+      h("nav", { class: "menu" },
+        h("a", { href: "#time" }, h("span", { class: "i" }, "📱"), h("div", null, h("b", null, "Celular do time"), h("span", { class: "muted" }, "Responder, ver a mímica e receber missões"))),
+        h("a", { href: "#placar" }, h("span", { class: "i" }, "🏆"), h("div", null, h("b", null, "Placar ao vivo"), h("span", { class: "muted" }, "Quem está na frente agora"))),
+        h("a", { href: "#tv" }, h("span", { class: "i" }, "📺"), h("div", null, h("b", null, "Telão"), h("span", { class: "muted" }, "Abrir na TV ou no notebook"))),
+        h("a", { href: "#juiza" }, h("span", { class: "i" }, "⚖️"), h("div", null, h("b", null, "Juíza"), h("span", { class: "muted" }, "Só pra Luli")))));
+  }
+  function viewCodigo(msg) {
+    const inp = h("input", { value: S.code || "", placeholder: "Ex.: NATAL", autocapitalize: "characters", maxlength: "8", "aria-label": "Código da sala" });
+    const go = () => { const v = inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); if (v.length < 4) return toast("O código tem de 4 a 8 letras ou números"); S.code = v; store.set("sala", v); S.loaded = false; load(); };
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { inp.blur(); go(); } });
+    return h("div", { class: "card stack" }, h("h2", null, "Código da sala"), msg ? h("p", { class: "muted" }, msg) : h("p", { class: "muted" }, "A juíza mostra o código na TV."), inp,
+      h("button", { class: "primary big", onclick: () => { inp.blur(); go(); } }, "Entrar"), h("a", { href: "#", class: "muted center", style: "display:block" }, "Voltar"));
+  }
+
+  /* ---------- placar ---------- */
+  function placarLista(compact) {
+    const t = totais();
+    if (!t.length) return h("p", { class: "muted" }, "Os times ainda não foram sorteados.");
+    return h("div", null, t.map((x, i) => {
+      const row = h("div", { class: "score-row" }, h("span", { class: "pos" }, i + 1 + "º"),
+        h("div", { class: "grow" }, h("div", { class: "title", style: "font-size:1.25rem" }, x.nome + " " + (emojiDe(x) || "")),
+          compact ? null : h("div", { class: "faces", style: "margin-top:8px" }, x.membros.map((m) => av(m, "sm", x.cor)))),
+        h("span", { class: "pts" }, x.total));
+      row.style.setProperty("--c", x.cor); return row;
+    }));
+  }
+  const emojiDe = (t) => { const c = C.times.find((x) => x.nome === t.nome); return c ? c.emoji : ""; };
+  function viewPlacar() {
+    const ult = S.pontos.slice(0, 12);
+    return h("div", { class: "stack" },
+      h("div", { class: "row" }, h("a", { href: "#", class: "muted" }, "‹ Início"), h("span", { class: "grow" }), h("span", { class: "badge" }, "Sala " + S.code)),
+      h("h1", null, "Placar ao vivo"), placarLista(false),
+      ult.length ? h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Últimos pontos"),
+        h("ul", { class: "list" }, ult.map((p) => { const t = timeById(p.time_id); return h("li", null, h("span", { class: "grow" }, p.motivo), h("b", { style: "color:" + corDe(t) }, (p.valor > 0 ? "+" : "") + p.valor + " " + (t ? emojiDe(t) : ""))); }))) : null);
+  }
+
+  /* ---------- celular do time ---------- */
+  function meuTime() { const id = store.get("time:" + S.code, null); return S.times.find((t) => t.id === id) || null; }
+  const vistos = new Set(store.get("vistos", []));
+  function viewTime() {
+    const t = meuTime();
+    if (!S.times.length) return h("div", { class: "card stack center" }, h("h2", null, "Aguardando o sorteio"), h("p", { class: "muted" }, "Assim que a juíza sortear os times, eles aparecem aqui."), h("a", { href: "#", class: "muted" }, "Voltar"));
+    if (!t) return h("div", { class: "stack" }, h("h2", null, "Qual é o teu time?"), h("p", { class: "muted" }, "Este celular vai ser o controle do time."),
+      S.times.map((x) => { const b = h("button", { class: "big", style: "flex-direction:column;align-items:flex-start;background:var(--surface);border-color:" + x.cor, onclick: () => { store.set("time:" + S.code, x.id); render(); } },
+        h("span", { class: "title", style: "font-size:1.4rem;color:" + x.cor }, emojiDe(x) + " " + x.nome), h("div", { class: "faces" }, x.membros.map((m) => av(m, "sm", x.cor)))); return b; }));
+    const tot = totais().find((x) => x.id === t.id);
+    const head = h("div", { class: "team-head" }, h("span", { style: "font-size:2rem" }, emojiDe(t)), h("div", null, h("div", { class: "title", style: "font-size:1.3rem" }, t.nome), h("div", { class: "faces", style: "margin-top:4px" }, t.membros.map((m) => av(m, "sm", t.cor)))),
+      h("div", { class: "pts" }, tot ? tot.total : 0, h("small", null, "pontos")));
+    head.style.setProperty("--c", t.cor);
+    const parts = [head];
+    const m = missaoAtivaDo(t.id); if (m) parts.push(cardMissao(m));
+    parts.push(atividadeTime(t));
+    parts.push(h("div", { class: "row", style: "justify-content:space-between;margin-top:20px" }, h("a", { href: "#placar", class: "muted" }, "Ver placar"),
+      h("button", { class: "ghost small", onclick: () => { if (confirm("Trocar o time deste celular?")) { store.set("time:" + S.code, null); render(); } } }, "Trocar time")));
+    return h("div", { class: "stack" }, parts);
+  }
+  const ATIVAS = ["liberada", "aberta", "feita"];
+  const missaoAtivaDo = (tid) => S.missoes.find((m) => m.time_id === tid && ATIVAS.includes(m.status));
+  function cardMissao(m) {
+    const lim = (C.tempos.missao || 300) * 1000;
+    if (m.status === "liberada") return h("div", { class: "mission" }, h("div", { style: "font-size:3rem" }, "🎁"), h("h2", null, "Missão surpresa!"),
+      h("p", { class: "muted", style: "margin:6px 0 14px" }, "Vocês terão 5 minutos depois de abrir."),
+      h("button", { class: "gold big", onclick: () => run(() => DB.abrir(m.id)) }, "Abrir missão"));
+    if (m.status === "aberta") {
+      const fim = new Date(m.aberta_em).getTime() + lim;
+      return h("div", { class: "mission open" }, h("div", { class: "kicker" }, "Missão surpresa"), h("p", { class: "text" }, m.texto), h("span", { class: "big-cd" }, cd(fim)),
+        h("button", { class: "primary big", onclick: () => run(async () => { const r = await DB.concluir(m.id); toast(r === "expirada" ? "O tempo acabou 😢" : "Enviado! Agora a juíza confirma"); }) }, "FEITO"));
+    }
+    return h("div", { class: "mission done" }, h("div", { class: "kicker" }, "Missão surpresa"), h("p", { class: "text" }, m.texto), h("p", { class: "muted" }, "Aguardando a juíza confirmar ⏳"));
+  }
+  function minhaResposta(tid) { return S.respostas.find((r) => r.time_id === tid); }
+  function atividadeTime(t) {
+    const e = estado();
+    const box = (...k) => h("div", { class: "card stack" }, ...k);
+    if (e.tela === "quiz") {
+      const q = C.quiz[e.idx]; if (!q) return box(h("p", null, "Pergunta não encontrada."));
+      const r = minhaResposta(t.id); const aberta = e.rodada_aberta === e.rodada;
+      return box(h("div", { class: "kicker" }, "Quiz da família · pergunta " + (e.idx + 1)), h("h2", { style: "font-size:1.4rem" }, q.pergunta),
+        aberta && !r ? h("span", { class: "big-cd", style: "font-size:2rem;margin:0" }, cd(e.fim)) : null,
+        h("div", { class: "opts" }, q.opcoes.map((o, i) => {
+          let cls = "opt"; if (r && Number(r.resposta) === i) cls += " sel"; if (e.revelado) cls += i === q.correta ? " right" : " wrong";
+          return h("button", { class: cls, disabled: !aberta || !!r, onclick: () => run(() => DB.responder({ sala: S.code, time_id: t.id, rodada: e.rodada, resposta: String(i) }), "Resposta enviada!") },
+            h("span", { class: "l L" + i }, LETRAS[i]), o);
+        })),
+        r && !e.revelado ? h("p", { class: "muted center" }, "Resposta enviada. Olho na TV!") : null,
+        !r && !aberta && !e.revelado ? h("p", { class: "muted center" }, "Tempo encerrado.") : null,
+        e.revelado ? h("p", { class: "center title", style: "font-size:1.4rem" }, r && Number(r.resposta) === q.correta ? "Acertaram! 🎉" : "Não foi dessa vez") : null);
+    }
+    if (e.tela === "quemmais") {
+      const r = minhaResposta(t.id); const aberta = e.rodada_aberta === e.rodada;
+      return box(h("div", { class: "kicker" }, "Quem é mais...?"), h("h2", { style: "font-size:1.4rem" }, C.quemMais[e.idx] || ""),
+        r ? h("div", { class: "center stack" }, h("p", { class: "muted" }, "O time votou em"), h("div", null, av(r.resposta, "lg")), h("b", null, r.resposta))
+          : aberta ? h("div", { class: "vote-grid" }, C.participantes.map((p) => h("button", { onclick: () => { if (confirm("Votar em " + p + "?")) run(() => DB.responder({ sala: S.code, time_id: t.id, rodada: e.rodada, resposta: p }), "Voto enviado!"); } }, av(p, "lg"), p)))
+          : h("p", { class: "muted" }, "Votação encerrada. Olho na TV!"));
+    }
+    if (e.tela === "mimica" && e.time_id) {
+      const tm = timeById(e.time_id);
+      if (e.time_id === t.id) return box(h("div", { class: "kicker center" }, "Só quem vai fazer a mímica pode ver!"), h("p", { class: "word" }, e.palavra || "…"),
+        h("p", { class: "center" }, h("span", { class: "big-cd" }, cd(e.fim))), h("p", { class: "muted center" }, "Sem falar e sem apontar pra coisas 😄"));
+      return box(h("div", { class: "kicker" }, "Mímica"), h("h2", null, (tm ? tm.nome : "Outro time") + " está fazendo mímica"), h("p", { class: "muted" }, "É a vez deles. Torçam ou atrapalhem, mas sem roubar!"));
+    }
+    if (e.tela === "objeto" && e.objeto) {
+      const r = minhaResposta(t.id); const aberta = e.rodada_aberta === e.rodada;
+      return box(h("div", { class: "kicker" }, "Caça ao objeto"), h("h2", { style: "font-size:2rem" }, e.objeto),
+        e.vencedor ? h("p", { class: "title", style: "font-size:1.3rem" }, e.vencedor === t.id ? "Ponto pro teu time! 🎉" : "Outro time foi mais rápido.")
+          : r ? h("p", { class: "muted" }, "Vocês apertaram Achei! Mostrem o objeto pra juíza.")
+          : aberta ? h("button", { class: "achei", onclick: () => run(() => DB.responder({ sala: S.code, time_id: t.id, rodada: e.rodada, resposta: "achei" }), "Avisado! Leva o objeto pra juíza") }, "ACHEI!")
+          : h("p", { class: "muted" }, "Aguardando a juíza."));
+    }
+    return box(h("p", { class: "muted" }, "Nenhum jogo no celular agora. Fica de olho na TV e nas missões surpresa!"), placarLista(true));
+  }
+
+  /* ---------- TV ---------- */
+  let tvKey = "";
+  function viewTV() {
+    const e = estado();
+    const key = e.tela + ":" + (e.t || "");
+    const nova = key !== tvKey; tvKey = key;
+    const top = h("div", { class: "tv-top" }, h("img", { src: "capa.jpg", alt: "" }), h("span", { class: "t" }, "Olimpíada dos Martin"),
+      h("span", { class: "code" }, "Sala ", h("b", null, S.code)));
+    const body = h("div", { class: "tv-body" }, tvTela(e, nova));
+    const out = [top, body];
+    if (!actx) out.push(h("div", { class: "sound-gate", onclick: () => { tone(660, .2); render(); } }, h("div", null, h("b", null, "Toque pra começar"), "Isso libera os sons do telão")));
+    return out;
+  }
+  function tvTimes(withPts, animate) {
+    const tt = withPts ? totais() : S.times.slice().sort((a, b) => a.ordem - b.ordem);
+    return h("div", { class: "tv-teams" }, tt.map((t) => {
+      const card = h("div", { class: "tv-team" }, h("div", { class: "em" }, emojiDe(t)), h("h2", null, t.nome),
+        h("div", { class: "faces" }, t.membros.map((m, i) => { const a = av(m, "", t.cor); if (animate) { a.classList.add("drop"); a.style.setProperty("--i", i * tt.length + t.ordem); } return a; })),
+        withPts ? h("div", { class: "pts" }, t.total, h("small", null, "pontos")) : null);
+      card.style.setProperty("--c", t.cor); return card;
+    }));
+  }
+  function tvTela(e, nova) {
+    switch (e.tela) {
+      case "sorteio":
+        if (nova) { setTimeout(() => { fanfare(); confetti(120); }, (S.times.reduce((n, t) => Math.max(n, t.membros.length), 0) * S.times.length) * 450 + 900); }
+        return h("div", null, h("p", { class: "tv-big", style: "font-size:5vh;margin-bottom:4vh" }, "Os times da Olimpíada!"), tvTimes(false, nova));
+      case "placar": return h("div", null, h("p", { class: "tv-big", style: "font-size:5vh;margin-bottom:4vh" }, "Placar"), tvTimes(true, false));
+      case "quiz": {
+        const q = C.quiz[e.idx]; if (!q) return h("p", { class: "tv-big" }, "…");
+        const aberta = e.rodada_aberta === e.rodada;
+        if (nova && aberta) ding();
+        const porOpcao = {}; S.respostas.forEach((r) => { (porOpcao[r.resposta] = porOpcao[r.resposta] || []).push(timeById(r.time_id)); });
+        return h("div", null, h("div", { class: "kicker center", style: "font-size:2.2vh" }, "Quiz da família · pergunta " + (e.idx + 1)),
+          h("p", { class: "tv-big", style: "font-size:6vh;margin-top:1vh" }, q.pergunta),
+          aberta ? h("p", { class: "tv-cd", style: "font-size:6vh;margin-top:2vh" }, cd(e.fim)) : null,
+          h("div", { class: "tv-opts" }, q.opcoes.map((o, i) => {
+            let cls = "tv-opt"; if (e.revelado) cls += i === q.correta ? " right" : " wrong";
+            return h("div", { class: cls }, h("span", { class: "l L" + i }, LETRAS[i]), o, e.revelado ? h("span", { class: "who" }, (porOpcao[String(i)] || []).filter(Boolean).map(emojiDe).join(" ")) : null);
+          })),
+          h("p", { class: "tv-sub" }, e.revelado ? "" : S.respostas.length + " de " + S.times.length + " times responderam"));
+      }
+      case "quemmais": {
+        const frase = C.quemMais[e.idx] || "";
+        if (!e.revelado) return h("div", null, h("div", { class: "kicker center", style: "font-size:2.2vh" }, "Quem é mais...?"), h("p", { class: "tv-big" }, frase),
+          h("p", { class: "tv-sub" }, S.respostas.length + " de " + S.times.length + " times votaram"));
+        const cont = {}; S.respostas.forEach((r) => { (cont[r.resposta] = cont[r.resposta] || []).push(timeById(r.time_id)); });
+        const rank = Object.entries(cont).sort((a, b) => b[1].length - a[1].length);
+        if (nova) { fanfare(); confetti(80); }
+        return h("div", null, h("p", { class: "tv-big", style: "font-size:5vh" }, frase),
+          h("div", { class: "tv-votes" }, rank.map(([nome, ts], i) => h("div", { class: "tv-vote" + (i === 0 ? " first" : "") }, av(nome), h("div", { class: "n" }, nome), h("div", { class: "teams" }, ts.filter(Boolean).map(emojiDe).join(" "))))));
+      }
+      case "mimica": {
+        const tm = timeById(e.time_id);
+        return h("div", null, h("div", { class: "kicker center", style: "font-size:2.2vh" }, "Mímica"),
+          h("p", { class: "tv-big", style: "color:" + corDe(tm) }, (tm ? emojiDe(tm) + " " + tm.nome : "Mímica")),
+          e.palavra ? h("p", { class: "tv-cd" }, cd(e.fim)) : null,
+          h("p", { class: "tv-sub" }, "A palavra está só no celular do time. Acertos nesta rodada: " + (e.acertos || 0)));
+      }
+      case "objeto": {
+        if (nova && e.objeto) ding();
+        const venc = e.vencedor ? timeById(e.vencedor) : null;
+        if (venc && nova) { fanfare(); confetti(80); }
+        return h("div", null, h("div", { class: "kicker center", style: "font-size:2.2vh" }, "Caça ao objeto · tragam pra juíza"),
+          h("p", { class: "tv-big", style: "font-size:11vh;color:var(--gold)" }, e.objeto || "…"),
+          venc ? h("p", { class: "tv-big", style: "font-size:5vh;margin-top:3vh;color:" + venc.cor }, "Ponto pro " + venc.nome + " " + emojiDe(venc) + "!")
+            : h("div", { class: "tv-presses" }, S.respostas.map((r, i) => { const t = timeById(r.time_id); return t ? h("span", { class: "team-tag", style: "--c:" + t.cor + ";font-size:3vh" }, i + 1 + "º " + emojiDe(t) + " " + t.nome) : null; })));
+      }
+      case "torta": {
+        const q = C.torta[e.idx]; if (nova) ding();
+        return h("div", null, h("div", { class: "kicker center", style: "font-size:2.2vh" }, "Torta na cara 🥧"), h("p", { class: "tv-big" }, q ? q.pergunta : "…"));
+      }
+      case "prova": {
+        const prova = C.provas.find((p) => p.id === e.prova);
+        if (nova) { fanfare(); confetti(100); }
+        return h("div", null, h("p", { class: "tv-big", style: "font-size:5vh;margin-bottom:4vh" }, (prova ? prova.nome : "Prova") + ": resultado"),
+          h("div", { class: "tv-teams" }, (e.ranking || []).map((r) => { const t = timeById(r.time_id); if (!t) return null;
+            const c = h("div", { class: "tv-team" }, h("div", { class: "em" }, r.pos + "º"), h("h2", null, emojiDe(t) + " " + t.nome), r.extra != null ? h("p", { class: "muted", style: "font-size:2.6vh" }, r.extra + " no total dos copos") : null, h("div", { class: "pts" }, "+" + r.pts));
+            c.style.setProperty("--c", t.cor); return c; })));
+      }
+      case "missao": {
+        const t = timeById(e.time_id);
+        if (nova) ding();
+        return h("div", null, h("div", { style: "font-size:14vh;text-align:center" }, "🎁"), h("p", { class: "tv-big" }, "Missão surpresa pro " + (t ? t.nome + " " + emojiDe(t) : "time") + "!"), h("p", { class: "tv-sub" }, "Confiram o celular do time"));
+      }
+      case "podio": {
+        const tt = totais();
+        if (nova) { setTimeout(() => tone(523, .3), 500); setTimeout(() => tone(659, .3), 2200); setTimeout(() => { fanfare(); confetti(260); }, 4300); }
+        const ordem = [tt[1], tt[0], tt[2]].filter(Boolean);
+        return h("div", { style: "height:100%;display:flex;flex-direction:column" },
+          tt[0] ? h("p", { class: "champ" }, "Campeões da Olimpíada dos Martin: " + tt[0].nome + " " + emojiDe(tt[0])) : null,
+          h("div", { class: "podium" }, ordem.map((t) => { const pos = tt.indexOf(t) + 1;
+            const p = h("div", { class: "pod p" + pos }, h("h2", null, emojiDe(t) + " " + t.nome), h("div", { class: "faces" }, t.membros.map((m) => av(m, "", t.cor))), h("p", { class: "tot" }, t.total + " pontos"), h("div", { class: "block" }, pos + "º"));
+            p.style.setProperty("--c", t.cor); return p; })));
+      }
+      default:
+        return h("div", { class: "center" }, h("img", { src: "capa.jpg", alt: "", style: "height:42vh;border-radius:3vh;box-shadow:0 0 0 .6vh var(--bg),0 0 0 1.2vh var(--gold)" }),
+          h("p", { class: "tv-big", style: "margin-top:4vh" }, "Olimpíada dos Martin"),
+          h("p", { class: "tv-sub" }, "No celular do time, abra o app, toque em “Celular do time” e use o código ", h("b", { style: "color:var(--gold)" }, S.code)));
+    }
+  }
+
+  /* ---------- juíza ---------- */
+  const TABS = [["times", "Times"], ["telao", "Telão"], ["quiz", "Quiz"], ["quemmais", "Quem é mais"], ["mimica", "Mímica"], ["objeto", "Objeto"], ["provas", "Provas"], ["missoes", "Missões"], ["pontos", "Pontos"]];
+  function setEstado(patch, replace) {
+    const novo = replace ? { ...patch } : { ...estado(), ...patch };
+    novo.t = Date.now();
+    return run(() => DB.estado(S.code, novo));
+  }
+  function viewJuiza() {
+    if (!S.user) return loginJuiza();
+    if (!S.sala) {
+      return h("div", { class: "card stack" }, h("h2", null, "Sala " + S.code), h("p", { class: "muted" }, "Essa sala ainda não existe. Use TESTE pra testar e NATAL no dia."),
+        h("button", { class: "primary big", onclick: () => run(() => DB.criarSala(S.code), "Sala criada!") }, "Criar sala " + S.code),
+        h("button", { class: "ghost", onclick: () => { S.code = ""; store.set("sala", ""); render(); } }, "Usar outro código"));
+    }
+    const tabs = h("div", { class: "tabs", role: "tablist" }, TABS.map(([id, nome]) => h("button", { class: S.tab === id ? "on" : "", onclick: () => { S.tab = id; store.set("tab", id); render(); } }, nome + (id === "missoes" && S.missoes.some((m) => m.status === "feita") ? " 🔔" : ""))));
+    const fn = { times: jTimes, telao: jTelao, quiz: jQuiz, quemmais: jQuemMais, mimica: jMimica, objeto: jObjeto, provas: jProvas, missoes: jMissoes, pontos: jPontos }[S.tab] || jTimes;
+    return h("div", null, h("div", { class: "row" }, h("a", { href: "#", class: "muted" }, "‹ Início"), h("span", { class: "grow" }), h("span", { class: "badge on" }, "Sala " + S.code),
+      h("span", { class: "badge" }, "Telão: " + (estado().tela || "inicio"))), tabs, fn());
+  }
+  function loginJuiza() {
+    const em = h("input", { type: "email", autocomplete: "username", placeholder: "teu e-mail" });
+    const pw = h("input", { type: "password", autocomplete: "current-password", placeholder: "senha" });
+    const go = async () => { em.blur(); pw.blur(); try { S.user = await DB.signIn(em.value.trim(), pw.value); toast("Bem-vinda, juíza!"); load(); } catch (e) { toast("E-mail ou senha incorretos"); } };
+    pw.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    return h("div", { class: "card stack" }, h("h2", null, "Entrar como juíza"), h("label", null, "E-mail"), em, h("label", null, "Senha"), pw, h("button", { class: "primary big", onclick: go }, "Entrar"), h("a", { href: "#", class: "muted center", style: "display:block" }, "Voltar"));
+  }
+  function teamBtns(onPick, labelFn, opts) {
+    return h("div", { class: "row" }, S.times.slice().sort((a, b) => a.ordem - b.ordem).map((t) => h("button", { class: "small", style: "background:color-mix(in srgb," + t.cor + " 25%, var(--surface2));border-color:" + t.cor, disabled: opts && opts.disabled ? opts.disabled(t) : false, onclick: () => onPick(t) }, labelFn ? labelFn(t) : emojiDe(t) + " " + t.nome)));
+  }
+  function pts(time_id, valor, tipo, motivo) { return { sala: S.code, time_id, valor, tipo, motivo }; }
+
+  // Times
+  let rascunho = null;
+  function jTimes() {
+    const presentes = store.get("presentes", C.participantes);
+    const nTimes = store.get("ntimes", 3);
+    const sortear = () => {
+      const pres = C.participantes.filter((p) => presentes.includes(p));
+      const emb = shuffle(pres); const grupos = Array.from({ length: nTimes }, () => []);
+      emb.forEach((p, i) => grupos[i % nTimes].push(p));
+      const cfg = shuffle(C.times).slice(0, nTimes);
+      rascunho = cfg.map((c, i) => ({ ...c, membros: grupos[i] }));
+      render();
+    };
+    const parts = [h("div", { class: "card stack" }, h("h3", null, "Quem está jogando"), h("p", { class: "muted" }, "Toque pra tirar ou colocar alguém."),
+      h("div", { class: "faces" }, C.participantes.map((p) => h("span", { class: "chip" + (presentes.includes(p) ? "" : " off"), onclick: () => { const s = new Set(presentes); s.has(p) ? s.delete(p) : s.add(p); store.set("presentes", C.participantes.filter((x) => s.has(x))); render(); } }, av(p, "sm"), p))),
+      h("div", { class: "row" }, h("span", { class: "muted" }, "Times:"), [2, 3].map((n) => h("button", { class: "small" + (n === nTimes ? " gold" : ""), onclick: () => { store.set("ntimes", n); rascunho = null; render(); } }, n))),
+      h("button", { class: "primary", onclick: sortear }, rascunho ? "Sortear de novo" : "Sortear times"))];
+    if (rascunho) {
+      parts.push(h("div", { class: "card stack" }, h("h3", null, "Prévia do sorteio"), h("p", { class: "muted" }, "Toque numa pessoa pra mudar ela pro próximo time."),
+        h("div", { class: "cols" }, rascunho.map((g, gi) => { const c = h("div", { class: "col" }, h("h3", null, g.emoji + " " + g.nome), g.membros.map((m) => h("span", { class: "chip", onclick: () => { g.membros = g.membros.filter((x) => x !== m); rascunho[(gi + 1) % rascunho.length].membros.push(m); render(); } }, av(m, "sm", g.cor), m))); c.style.setProperty("--c", g.cor); return c; })),
+        h("button", { class: "gold big", onclick: () => {
+          if (S.times.length && !confirm("Isso substitui os times atuais e APAGA todos os pontos e missões. Confirmar?")) return;
+          const rows = rascunho.map((g, i) => ({ sala: S.code, nome: g.nome, cor: g.cor, membros: g.membros, ordem: i }));
+          rascunho = null;
+          run(async () => { await DB.trocarTimes(S.code, rows); await DB.estado(S.code, { tela: "sorteio", t: Date.now() }); }, "Times confirmados e na TV!");
+        } }, "Confirmar e mostrar na TV")));
+    }
+    if (S.times.length) {
+      parts.push(h("div", { class: "card stack" }, h("h3", null, "Times atuais"),
+        h("div", { class: "cols" }, S.times.map((t) => { const c = h("div", { class: "col" }, h("h3", null, emojiDe(t) + " " + t.nome), t.membros.map((m) => h("span", { class: "chip" }, av(m, "sm", t.cor), m))); c.style.setProperty("--c", t.cor); return c; })),
+        h("div", { class: "sep" }), h("h3", null, "Grito de guerra (+" + C.pontos.grito + ")"),
+        teamBtns((t) => run(() => DB.addPontos([pts(t.id, C.pontos.grito, "bonus", "Grito de guerra")]), "+" + C.pontos.grito + " pro " + t.nome), (t) => emojiDe(t) + " " + t.nome + (jaLancadoTime("Grito de guerra", t.id) ? " ✓" : ""), { disabled: (t) => jaLancadoTime("Grito de guerra", t.id) })));
+    }
+    return h("div", { class: "stack" }, parts);
+  }
+  const jaLancadoTime = (motivo, tid) => S.pontos.some((p) => p.motivo === motivo && p.time_id === tid);
+
+  // Telão
+  function jTelao() {
+    const b = (tela, nome, desc) => h("button", { class: "big" + (estado().tela === tela ? " gold" : ""), style: "flex-direction:column;align-items:flex-start", onclick: () => setEstado({ tela }, true) }, nome, h("span", { class: "muted", style: "font-weight:400;font-size:.9rem" }, desc));
+    return h("div", { class: "stack" }, h("p", { class: "muted" }, "O que aparece na TV agora. Os jogos também mudam a TV sozinhos quando tu abre uma rodada."),
+      b("inicio", "Tela inicial", "Capa e código da sala"), b("placar", "Placar", "Pontos de cada time"), b("sorteio", "Times", "Mostra os times de novo"), b("podio", "🏆 Pódio final", "Revela o campeão com festa. Usar só no fim!"));
+  }
+
+  // Quiz
+  function jQuiz() {
+    const e = estado(); const atual = e.tela === "quiz" ? e : null;
+    const parts = [];
+    if (atual) {
+      const q = C.quiz[atual.idx]; const aberta = atual.rodada_aberta === atual.rodada;
+      const motivo = "Quiz · pergunta " + (atual.idx + 1);
+      parts.push(h("div", { class: "card stack" }, h("div", { class: "kicker" }, "No telão agora · pergunta " + (atual.idx + 1)), h("h3", null, q.pergunta),
+        h("p", null, "Resposta certa: ", h("b", { style: "color:var(--ok)" }, LETRAS[q.correta] + ") " + q.opcoes[q.correta])),
+        aberta ? h("p", null, "Tempo: ", cd(atual.fim)) : null,
+        h("ul", { class: "list" }, S.times.map((t) => { const r = S.respostas.find((x) => x.time_id === t.id);
+          return h("li", null, h("span", { class: "grow" }, emojiDe(t) + " " + t.nome), r ? h("b", { style: "color:" + (Number(r.resposta) === q.correta ? "var(--ok)" : "var(--bad)") }, LETRAS[Number(r.resposta)]) : h("span", { class: "muted" }, "…")); })),
+        aberta ? h("button", { class: "primary", onclick: () => setEstado({ rodada_aberta: null, revelado: true }) }, "Encerrar e revelar") : null,
+        atual.revelado && !jaLancado(motivo) ? h("button", { class: "gold", onclick: () => {
+          const certos = S.respostas.filter((r) => Number(r.resposta) === q.correta);
+          if (!certos.length) return toast("Nenhum time acertou");
+          const rows = certos.map((r, i) => pts(r.time_id, C.pontos.quizAcerto + (i === 0 ? C.pontos.quizRapido : 0), "prova", motivo + (i === 0 ? " (mais rápido)" : "")));
+          run(() => DB.addPontos(rows), "Pontos lançados!");
+        } }, "Lançar pontos") : null,
+        atual.revelado && jaLancado(motivo) ? h("p", { class: "badge ok" }, "Pontos lançados ✓") : null));
+    }
+    parts.push(h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Perguntas"),
+      h("ul", { class: "list" }, C.quiz.map((q, i) => h("li", null, h("span", { class: "grow" }, i + 1 + ". " + q.pergunta), jaLancado("Quiz · pergunta " + (i + 1)) ? h("span", { class: "badge ok" }, "✓") : null,
+        h("button", { class: "small", onclick: () => { const rod = "quiz-" + (i + 1); setEstado({ tela: "quiz", idx: i, rodada: rod, rodada_aberta: rod, revelado: false, fim: Date.now() + C.tempos.quiz * 1000 }, true); } }, "Abrir"))))));
+    return h("div", { class: "stack" }, parts);
+  }
+
+  // Quem é mais
+  function jQuemMais() {
+    const e = estado(); const atual = e.tela === "quemmais" ? e : null; const parts = [];
+    if (atual) {
+      const aberta = atual.rodada_aberta === atual.rodada;
+      parts.push(h("div", { class: "card stack" }, h("div", { class: "kicker" }, "No telão agora"), h("h3", null, C.quemMais[atual.idx]),
+        h("ul", { class: "list" }, S.times.map((t) => { const r = S.respostas.find((x) => x.time_id === t.id); return h("li", null, h("span", { class: "grow" }, emojiDe(t) + " " + t.nome), r ? h("b", null, r.resposta) : h("span", { class: "muted" }, "…")); })),
+        aberta ? h("button", { class: "primary", onclick: () => setEstado({ rodada_aberta: null, revelado: true }) }, "Revelar na TV") : h("span", { class: "badge ok" }, "Revelado")));
+    }
+    parts.push(h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Frases (sem pontos)"),
+      h("ul", { class: "list" }, C.quemMais.map((f, i) => h("li", null, h("span", { class: "grow" }, f), h("button", { class: "small", onclick: () => { const rod = "qm-" + (i + 1); setEstado({ tela: "quemmais", idx: i, rodada: rod, rodada_aberta: rod, revelado: false }, true); } }, "Abrir"))))));
+    return h("div", { class: "stack" }, parts);
+  }
+
+  // Mímica
+  function jMimica() {
+    const e = estado(); const atual = e.tela === "mimica" ? e : null;
+    const usadas = new Set(store.get("mimicaUsadas", []));
+    const novaPalavra = () => { const livres = C.mimica.filter((p) => !usadas.has(p)); const p = pick(livres.length ? livres : C.mimica); usadas.add(p); store.set("mimicaUsadas", [...usadas]); return p; };
+    const parts = [h("div", { class: "card stack" }, h("h3", null, "Qual time vai fazer a mímica?"),
+      teamBtns((t) => setEstado({ tela: "mimica", time_id: t.id, palavra: novaPalavra(), fim: Date.now() + C.tempos.mimica * 1000, acertos: 0 }, true), (t) => emojiDe(t) + " " + t.nome + " · começar"))];
+    if (atual && atual.time_id) {
+      const t = timeById(atual.time_id);
+      parts.push(h("div", { class: "card stack center" }, h("div", { class: "kicker" }, "Vez do " + (t ? t.nome : "")), h("p", { class: "word", style: "font-size:2.2rem" }, atual.palavra), h("p", null, cd(atual.fim)),
+        h("div", { class: "row", style: "justify-content:center" },
+          h("button", { class: "gold", onclick: () => run(async () => { await DB.addPontos([pts(atual.time_id, C.pontos.mimica, "prova", "Mímica · " + atual.palavra)]); await DB.estado(S.code, { ...estado(), palavra: novaPalavra(), acertos: (estado().acertos || 0) + 1, t: Date.now() }); }, "+" + C.pontos.mimica + " pro " + (t ? t.nome : "")) }, "Acertou (+" + C.pontos.mimica + ")"),
+          h("button", { onclick: () => setEstado({ palavra: novaPalavra() }) }, "Pular palavra"),
+          h("button", { class: "ghost", onclick: () => setEstado({ tela: "placar" }, true) }, "Encerrar rodada"))));
+    }
+    return h("div", { class: "stack" }, parts);
+  }
+
+  // Caça ao objeto
+  function jObjeto() {
+    const e = estado(); const atual = e.tela === "objeto" ? e : null;
+    const extras = store.get("objetosExtras", []);
+    const lista = C.objetos.concat(extras);
+    const abrir = (obj) => { const rod = "obj-" + Date.now(); setEstado({ tela: "objeto", objeto: obj, rodada: rod, rodada_aberta: rod, vencedor: null }, true); };
+    const inp = h("input", { placeholder: "Novo objeto" });
+    const parts = [];
+    if (atual && atual.objeto) {
+      parts.push(h("div", { class: "card stack" }, h("div", { class: "kicker" }, "No telão agora"), h("h2", null, atual.objeto),
+        atual.vencedor ? h("span", { class: "badge ok" }, "Ponto pro " + (timeById(atual.vencedor) || {}).nome + " ✓") :
+          h("div", { class: "stack" }, S.respostas.length ? h("p", { class: "muted" }, "Ordem de quem apertou Achei:") : h("p", { class: "muted" }, "Ninguém apertou ainda."),
+            S.respostas.map((r, i) => { const t = timeById(r.time_id); return t ? h("div", { class: "row" }, h("span", { class: "grow" }, i + 1 + "º " + emojiDe(t) + " " + t.nome), h("button", { class: "gold small", onclick: () => run(async () => { await DB.addPontos([pts(t.id, C.pontos.objeto, "prova", "Caça ao objeto · " + atual.objeto)]); await DB.estado(S.code, { ...estado(), rodada_aberta: null, vencedor: t.id, t: Date.now() }); }, "+" + C.pontos.objeto + " pro " + t.nome) }, "Confirmar +" + C.pontos.objeto)) : null; }))));
+    }
+    parts.push(h("div", { class: "card stack" }, h("h3", null, "Objetos"),
+      h("button", { class: "primary", onclick: () => abrir(pick(lista)) }, "Sortear objeto"),
+      h("ul", { class: "list" }, lista.map((o) => h("li", null, h("span", { class: "grow" }, o), S.pontos.some((p) => p.motivo === "Caça ao objeto · " + o) ? h("span", { class: "badge ok" }, "✓") : null, h("button", { class: "small", onclick: () => abrir(o) }, "Abrir")))),
+      h("div", { class: "row nowrap" }, inp, h("button", { onclick: () => { const v = inp.value.trim(); if (!v) return; inp.value = ""; inp.blur(); store.set("objetosExtras", extras.concat(v)); render(); } }, "Adicionar"))));
+    return h("div", { class: "stack" }, parts);
+  }
+
+  // Provas físicas
+  let provaSel = store.get("prova", C.provas[0].id), ordem = [], copos = {};
+  function jProvas() {
+    const prova = C.provas.find((p) => p.id === provaSel) || C.provas[0];
+    const parts = [h("div", { class: "row" }, C.provas.map((p) => h("button", { class: "small" + (p.id === prova.id ? " gold" : ""), onclick: () => { provaSel = p.id; store.set("prova", p.id); ordem = []; copos = {}; render(); } }, p.nome)))];
+    const lancar = (ranking, extraFn) => {
+      const rows = ranking.map((t, i) => pts(t.id, C.pontos.colocacao[i] || 0, "prova", prova.nome + " · " + (i + 1) + "º lugar")).filter((r) => r.valor);
+      const rk = ranking.map((t, i) => ({ time_id: t.id, pos: i + 1, pts: C.pontos.colocacao[i] || 0, extra: extraFn ? extraFn(t) : null }));
+      if (jaLancado(prova.nome + " ·") && !confirm("Já tem pontos dessa prova. Lançar de novo?")) return;
+      run(async () => { await DB.addPontos(rows); await DB.estado(S.code, { tela: "prova", prova: prova.id, ranking: rk, t: Date.now() }); ordem = []; copos = {}; }, "Pontos lançados e resultado na TV!");
+    };
+    if (prova.tipo === "colocacao") {
+      parts.push(h("div", { class: "card stack" }, h("h3", null, prova.nome), h("p", { class: "muted" }, "Toque nos times na ordem de chegada: primeiro o 1º lugar."),
+        teamBtns((t) => { if (!ordem.includes(t.id)) ordem.push(t.id); render(); }, (t) => { const i = ordem.indexOf(t.id); return (i >= 0 ? i + 1 + "º · " : "") + emojiDe(t) + " " + t.nome; }),
+        h("div", { class: "row" }, h("button", { class: "ghost small", onclick: () => { ordem = []; render(); } }, "Limpar"),
+          h("button", { class: "gold", disabled: ordem.length !== S.times.length, onclick: () => lancar(ordem.map(timeById)) }, "Lançar pontos e mostrar na TV"))));
+    } else if (prova.tipo === "copos") {
+      const soma = (t) => (copos[t.id] || []).reduce((a, b) => a + b, 0);
+      parts.push(h("div", { class: "card stack" }, h("h3", null, prova.nome), h("p", { class: "muted" }, "Marque cada copo acertado. A soma define a colocação."),
+        S.times.map((t) => h("div", { class: "card team-card", style: "--c:" + t.cor }, h("div", { class: "row" }, h("b", { class: "grow" }, emojiDe(t) + " " + t.nome), h("span", { class: "title", style: "font-size:1.6rem;color:" + t.cor }, soma(t))),
+          h("div", { class: "row", style: "margin-top:8px" }, prova.copos.map((n) => h("button", { class: "small", onclick: () => { (copos[t.id] = copos[t.id] || []).push(n); render(); } }, "Copo " + n)),
+            h("button", { class: "ghost small", onclick: () => { (copos[t.id] || []).pop(); render(); } }, "Desfazer")),
+          (copos[t.id] || []).length ? h("p", { class: "muted", style: "margin-top:6px" }, "Acertos: " + copos[t.id].join(" + ")) : null)),
+        h("button", { class: "gold", onclick: () => { const rk = S.times.slice().sort((a, b) => soma(b) - soma(a)); if (rk.length > 1 && soma(rk[0]) === soma(rk[1])) toast("Atenção: empate no 1º lugar"); lancar(rk, soma); } }, "Lançar pontos e mostrar na TV")));
+    } else if (prova.tipo === "dorminhoco") {
+      parts.push(h("div", { class: "card stack" }, h("h3", null, "Dorminhoco"), h("p", { class: "muted" }, "Toque no time de quem bateu primeiro em cada partida (+" + C.pontos.dorminhoco + ")."),
+        teamBtns((t) => run(() => DB.addPontos([pts(t.id, C.pontos.dorminhoco, "prova", "Dorminhoco · partida vencida")]), "+" + C.pontos.dorminhoco + " pro " + t.nome), (t) => emojiDe(t) + " " + t.nome + " bateu")));
+    } else if (prova.tipo === "torta") {
+      const e = estado(); const idx = e.tela === "torta" ? e.idx : -1;
+      const q = C.torta[idx];
+      if (q) parts.push(h("div", { class: "card stack" }, h("div", { class: "kicker" }, "No telão agora · pergunta " + (idx + 1)), h("h3", null, q.pergunta), h("p", null, "Resposta: ", h("b", { style: "color:var(--ok)" }, q.resposta)),
+        h("p", { class: "muted" }, "Quem acertou? (+" + C.pontos.torta + ")"),
+        teamBtns((t) => run(() => DB.addPontos([pts(t.id, C.pontos.torta, "prova", "Torta na cara · pergunta " + (idx + 1))]), "+" + C.pontos.torta + " pro " + t.nome), (t) => emojiDe(t) + " " + t.nome + " acertou")));
+      parts.push(h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Perguntas da torta"),
+        h("ul", { class: "list" }, C.torta.map((p, i) => h("li", null, h("span", { class: "grow" }, i + 1 + ". " + p.pergunta), h("button", { class: "small" + (i === idx ? " gold" : ""), onclick: () => setEstado({ tela: "torta", idx: i }, true) }, "Mostrar"))))));
+    }
+    return h("div", { class: "stack" }, parts);
+  }
+
+  // Missões
+  function jMissoes() {
+    const ativa = S.missoes.find((m) => ATIVAS.includes(m.status));
+    const lim = (C.tempos.missao || 300) * 1000;
+    const parts = [];
+    if (ativa) {
+      const t = timeById(ativa.time_id);
+      const fim = ativa.aberta_em ? new Date(ativa.aberta_em).getTime() + lim : null;
+      parts.push(h("div", { class: "card stack", style: "border-color:var(--gold)" }, h("div", { class: "kicker" }, "Missão em andamento"),
+        h("h3", null, (t ? emojiDe(t) + " " + t.nome : "") + ": " + ativa.texto),
+        h("p", null, "Status: ", h("b", null, { liberada: "liberada, esperando o time abrir", aberta: "aberta", feita: "FEITA, confirma aí!" }[ativa.status]), fim && ativa.status === "aberta" ? h("span", null, " · ", cd(fim)) : null),
+        ativa.status === "feita" ? h("div", { class: "row" },
+          h("button", { class: "gold", onclick: () => run(async () => { await DB.setMissao(ativa.id, { status: "confirmada" }); await DB.addPontos([pts(ativa.time_id, C.pontos.missao, "missao", "Missão · " + ativa.texto)]); }, "Missão confirmada!") }, "Confirmar (+" + C.pontos.missao + ")"),
+          h("button", { class: "ghost", onclick: () => run(() => DB.setMissao(ativa.id, { status: "recusada" }), "Missão recusada") }, "Recusar")) : null,
+        ativa.status === "liberada" ? h("button", { class: "ghost", onclick: () => run(() => DB.setMissao(ativa.id, { status: "recusada" }), "Missão cancelada") }, "Cancelar missão") : null,
+        ativa.status === "aberta" && fim && Date.now() > fim ? h("button", { class: "ghost", onclick: () => run(() => DB.setMissao(ativa.id, { status: "expirada" }), "Marcada como expirada") }, "Marcar como expirada") : null));
+    }
+    const liberar = (t, texto) => {
+      const feitas = new Set(S.missoes.filter((m) => m.time_id === t.id).map((m) => m.texto));
+      const livres = C.missoes.filter((x) => !feitas.has(x));
+      const txt = texto || pick(livres.length ? livres : C.missoes);
+      run(async () => { await DB.liberar({ sala: S.code, time_id: t.id, texto: txt }); if (store.get("missaoTV", true) && !["quiz", "quemmais", "mimica", "objeto", "torta"].includes(estado().tela)) await DB.estado(S.code, { tela: "missao", time_id: t.id, t: Date.now() }); }, "Missão liberada pro " + t.nome);
+    };
+    const sel = h("select", { "aria-label": "Escolher missão" }, h("option", { value: "" }, "Sortear uma missão"), C.missoes.map((m) => h("option", { value: m }, m)));
+    parts.push(h("div", { class: "card stack" }, h("h3", null, "Liberar missão surpresa"), sel,
+      S.times.map((t) => {
+        const doTime = S.missoes.filter((m) => m.time_id === t.id);
+        const conf = doTime.filter((m) => m.status === "confirmada").length;
+        return h("div", { class: "row" }, h("span", { class: "grow" }, emojiDe(t) + " " + t.nome, " ", h("span", { class: "badge" + (doTime.length >= 2 ? " ok" : "") }, doTime.length + " de 2 liberadas"), " ", h("span", { class: "badge" }, conf + " cumpridas")),
+          h("button", { class: "gold small", disabled: !!ativa, onclick: () => liberar(t, sel.value) }, "Liberar"));
+      }),
+      ativa ? h("p", { class: "muted" }, "Só dá pra liberar outra quando a missão atual terminar.") : null,
+      h("label", { class: "row", style: "font-weight:600" }, h("input", { type: "checkbox", style: "width:auto", checked: store.get("missaoTV", true), onchange: (ev) => store.set("missaoTV", ev.target.checked) }), "Anunciar a missão no telão (só quando não tiver jogo rolando na TV)")));
+    const hist = S.missoes.filter((m) => !ATIVAS.includes(m.status)).slice().reverse();
+    if (hist.length) parts.push(h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Histórico"),
+      h("ul", { class: "list" }, hist.map((m) => { const t = timeById(m.time_id); return h("li", null, h("span", { class: "grow" }, (t ? emojiDe(t) + " " : "") + m.texto), h("span", { class: "badge" + (m.status === "confirmada" ? " ok" : "") }, m.status)); }))));
+    return h("div", { class: "stack" }, parts);
+  }
+
+  // Pontos
+  function jPontos() {
+    const val = h("input", { type: "number", value: "1", style: "width:90px" });
+    const mot = h("input", { placeholder: "Motivo (ex.: bônus de espírito natalino)" });
+    return h("div", { class: "stack" }, h("div", { class: "card" }, h("h3", { style: "margin-bottom:8px" }, "Placar"), placarLista(true)),
+      h("div", { class: "card stack" }, h("h3", null, "Ajuste manual"), h("div", { class: "row nowrap" }, val, mot), h("p", { class: "muted" }, "Use número negativo pra tirar pontos."),
+        teamBtns((t) => { const v = parseInt(val.value, 10); if (!v) return toast("Coloca um valor"); run(() => DB.addPontos([pts(t.id, v, "ajuste", mot.value.trim() || "Ajuste da juíza")]), (v > 0 ? "+" : "") + v + " pro " + t.nome); })),
+      h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Extrato"),
+        S.pontos.length ? h("ul", { class: "list" }, S.pontos.map((p) => { const t = timeById(p.time_id); return h("li", null, h("span", { class: "grow" }, h("b", { style: "color:" + corDe(t) }, (p.valor > 0 ? "+" : "") + p.valor + " " + (t ? emojiDe(t) : "")), " ", p.motivo),
+          h("button", { class: "ghost small", "aria-label": "Desfazer", onclick: () => { if (confirm("Apagar este lançamento?")) run(() => DB.delPonto(p.id), "Lançamento apagado"); } }, "↶")); })) : h("p", { class: "muted" }, "Nenhum ponto ainda.")),
+      h("div", { class: "row", style: "justify-content:space-between" }, h("button", { class: "ghost small", onclick: () => { S.code = ""; store.set("sala", ""); S.sala = null; render(); } }, "Trocar de sala"),
+        h("button", { class: "ghost small", onclick: async () => { await DB.signOut(); S.user = null; render(); } }, "Sair")));
+  }
+
+  /* ================= avisos de missão no celular do time ================= */
+  let missaoVista = null;
+  function avisoMissao() {
+    if (S.view !== "time") return;
+    const t = meuTime(); if (!t) return;
+    const m = S.missoes.find((x) => x.time_id === t.id && x.status === "liberada");
+    if (m && missaoVista !== m.id && !vistos.has(m.id)) {
+      missaoVista = m.id; vistos.add(m.id); store.set("vistos", [...vistos].slice(-50));
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+      ding(); setTimeout(ding, 700);
+    }
+  }
+
+  /* ================= rotas ================= */
+  async function route() {
+    const r = (location.hash || "").replace(/^#/, "");
+    S.view = ["tv", "time", "placar", "juiza"].includes(r) ? r : "home";
+    if (S.view === "juiza" && DB && !S.user) { try { S.user = await DB.user(); } catch (e) {} }
+    if (S.view !== "home") { startRealtime(); await load(); } else render();
+  }
+  const _render = render;
+  render = function () { _render(); avisoMissao(); };
+  addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
