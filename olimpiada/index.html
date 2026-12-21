@@ -269,7 +269,9 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
 
   /* ================= banco de dados ================= */
   function supabaseDB() {
-    const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+    // Trava do login desligada: no Safari do iPhone ela pode nunca ser liberada e travar todas as consultas
+    const noLock = async (name, timeout, fn) => await fn();
+    const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, lock: noLock } });
     const ok = ({ data, error }) => { if (error) throw error; return data; };
     return {
       async user() { const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; },
@@ -319,13 +321,14 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
     if (loading) { loading.again = true; return loading; }
     loading = (async () => {
       try {
-        const sala = await DB.sala(S.code);
+        const limite = (pr) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej(new Error("A conexão com o banco demorou demais (mais de 12 s)")), 12000))]);
+        const sala = await limite(DB.sala(S.code));
         S.sala = sala;
         if (sala) {
-          const [times, pontos, missoes] = await Promise.all([DB.times(S.code), DB.pontos(S.code), DB.missoes(S.code)]);
+          const [times, pontos, missoes] = await limite(Promise.all([DB.times(S.code), DB.pontos(S.code), DB.missoes(S.code)]));
           S.times = times || []; S.pontos = pontos || []; S.missoes = missoes || [];
           const e = sala.estado || {};
-          S.respostas = e.rodada ? (await DB.respostas(S.code, e.rodada)) || [] : [];
+          S.respostas = e.rodada ? (await limite(DB.respostas(S.code, e.rodada))) || [] : [];
         } else { S.times = []; S.pontos = []; S.missoes = []; S.respostas = []; }
         S.loaded = true; S.erro = "";
       } catch (e) { console.error(e); S.erro = (e && (e.message || e.error_description)) || String(e); S.loaded = true; }
@@ -372,7 +375,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function viewHome() {
     return h("div", null,
       h("div", { class: "hero" }, h("img", { src: "capa.jpg", alt: "The Martins’ Christmas" }), h("h1", null, "Olimpíada dos Martin"), h("p", { class: "muted" }, "Natal de 2026")),
-      h("p", { class: "muted center", style: "font-size:.75rem;margin-top:18px;order:9" }, "versão 21/12-b"),
+      h("p", { class: "muted center", style: "font-size:.75rem;margin-top:18px;order:9" }, "versão 21/12-c"),
       h("nav", { class: "menu" },
         h("a", { href: "#time" }, h("span", { class: "i" }, "📱"), h("div", null, h("b", null, "Celular do time"), h("span", { class: "muted" }, "Responder, ver a mímica e receber missões"))),
         h("a", { href: "#placar" }, h("span", { class: "i" }, "🏆"), h("div", null, h("b", null, "Placar ao vivo"), h("span", { class: "muted" }, "Quem está na frente agora"))),
