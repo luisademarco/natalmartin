@@ -315,7 +315,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
 
   let loading = null, pendingRender = false, lastSig = "", lastView = "";
   async function load() {
-    if (!DB || !S.code) { render(); return; }
+    if (!DB || !S.code) return;
     if (loading) { loading.again = true; return loading; }
     loading = (async () => {
       try {
@@ -327,8 +327,8 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
           const e = sala.estado || {};
           S.respostas = e.rodada ? (await DB.respostas(S.code, e.rodada)) || [] : [];
         } else { S.times = []; S.pontos = []; S.missoes = []; S.respostas = []; }
-        S.loaded = true;
-      } catch (e) { console.error(e); S.erro = e.message || String(e); }
+        S.loaded = true; S.erro = "";
+      } catch (e) { console.error(e); S.erro = (e && (e.message || e.error_description)) || String(e); S.loaded = true; }
     })();
     await loading;
     const again = loading.again; loading = null;
@@ -358,6 +358,8 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
     if (S.view === "home") return app.append(viewHome());
     if (!S.code) return app.append(viewCodigo());
     if (!S.loaded) return app.append(h("p", { class: "muted center" }, "Carregando…"));
+    if (S.erro && !S.sala) return app.append(h("div", { class: "card stack" }, h("h2", null, "Não consegui conectar"), h("p", { class: "muted" }, "Confere a internet. Se continuar, manda um print desta tela pra Luli."), h("p", { style: "font-family:monospace;font-size:.85rem;word-break:break-word" }, S.erro),
+      h("button", { class: "primary", onclick: () => { S.erro = ""; S.loaded = false; lastSig = ""; render(); load(); } }, "Tentar de novo"), h("button", { class: "ghost", onclick: () => { S.code = ""; store.set("sala", ""); S.erro = ""; render(); } }, "Usar outro código")));
     if (!S.sala && S.view !== "juiza") return app.append(viewCodigo("Não achei essa sala. Confere o código com a juíza."));
     if (S.view === "tv") return app.append(...viewTV());
     if (S.view === "time") return app.append(viewTime());
@@ -378,7 +380,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   }
   function viewCodigo(msg) {
     const inp = h("input", { value: S.code || "", placeholder: "Ex.: NATAL", autocapitalize: "characters", maxlength: "8", "aria-label": "Código da sala" });
-    const go = () => { const v = inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); if (v.length < 4) return toast("O código tem de 4 a 8 letras ou números"); S.code = v; store.set("sala", v); S.loaded = false; load(); };
+    const go = () => { const v = inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); if (v.length < 4) return toast("O código tem de 4 a 8 letras ou números"); S.code = v; store.set("sala", v); S.loaded = false; S.erro = ""; lastSig = ""; render(); load(); };
     inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { inp.blur(); go(); } });
     return h("div", { class: "card stack" }, h("h2", null, "Código da sala"), msg ? h("p", { class: "muted" }, msg) : h("p", { class: "muted" }, "A juíza mostra o código na TV."), inp,
       h("button", { class: "primary big", onclick: () => { inp.blur(); go(); } }, "Entrar"), h("a", { href: "#", class: "muted center", style: "display:block" }, "Voltar"));
@@ -850,7 +852,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
     const r = (location.hash || "").replace(/^#/, "");
     S.view = ["tv", "time", "placar", "juiza"].includes(r) ? r : "home";
     if (S.view === "juiza" && DB && !S.user) { try { S.user = await DB.user(); } catch (e) {} }
-    if (S.view !== "home") { startRealtime(); await load(); } else render();
+    if (S.view !== "home") { startRealtime(); if (S.code) { lastSig = ""; await load(); } else render(); } else render();
   }
   const _render = render;
   render = function () { _render(); avisoMissao(); };
