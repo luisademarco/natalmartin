@@ -384,6 +384,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
       h("button", { class: "primary big", onclick: () => { inp.blur(); go(); } }, "Entrar"), h("a", { href: "#", class: "muted center", style: "display:block" }, "Voltar"));
   }
 
+  function trocarSala() { if (!confirm("Trocar o código da sala neste aparelho?")) return; S.code = ""; store.set("sala", ""); S.sala = null; S.loaded = false; lastSig = ""; render(); }
   /* ---------- placar ---------- */
   function placarLista(compact) {
     const t = totais();
@@ -400,7 +401,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function viewPlacar() {
     const ult = S.pontos.slice(0, 12);
     return h("div", { class: "stack" },
-      h("div", { class: "row" }, h("a", { href: "#", class: "muted" }, "‹ Início"), h("span", { class: "grow" }), h("span", { class: "badge" }, "Sala " + S.code)),
+      h("div", { class: "row" }, h("a", { href: "#", class: "muted" }, "‹ Início"), h("span", { class: "grow" }), h("button", { class: "ghost small", onclick: trocarSala }, "Sala " + S.code + " · trocar")),
       h("h1", null, "Placar ao vivo"), placarLista(false),
       ult.length ? h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Últimos pontos"),
         h("ul", { class: "list" }, ult.map((p) => { const t = timeById(p.time_id); return h("li", null, h("span", { class: "grow" }, p.motivo), h("b", { style: "color:" + corDe(t) }, (p.valor > 0 ? "+" : "") + p.valor + " " + (t ? emojiDe(t) : ""))); }))) : null);
@@ -411,7 +412,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   const vistos = new Set(store.get("vistos", []));
   function viewTime() {
     const t = meuTime();
-    if (!S.times.length) return h("div", { class: "card stack center" }, h("h2", null, "Aguardando o sorteio"), h("p", { class: "muted" }, "Assim que a juíza sortear os times, eles aparecem aqui."), h("a", { href: "#", class: "muted" }, "Voltar"));
+    if (!S.times.length) return h("div", { class: "card stack center" }, h("h2", null, "Aguardando o sorteio"), h("p", { class: "muted" }, "Assim que a juíza sortear os times, eles aparecem aqui."), h("button", { class: "ghost small", onclick: trocarSala }, "Sala " + S.code + " · trocar"), h("a", { href: "#", class: "muted" }, "Voltar"));
     if (!t) return h("div", { class: "stack" }, h("h2", null, "Qual é o teu time?"), h("p", { class: "muted" }, "Este celular vai ser o controle do time."),
       S.times.map((x) => { const b = h("button", { class: "big", style: "flex-direction:column;align-items:flex-start;background:var(--surface);border-color:" + x.cor, onclick: () => { store.set("time:" + S.code, x.id); render(); } },
         h("span", { class: "title", style: "font-size:1.4rem;color:" + x.cor }, emojiDe(x) + " " + x.nome), h("div", { class: "faces" }, x.membros.map((m) => av(m, "sm", x.cor)))); return b; }));
@@ -423,7 +424,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
     const m = missaoAtivaDo(t.id); if (m) parts.push(cardMissao(m));
     parts.push(atividadeTime(t));
     parts.push(h("div", { class: "row", style: "justify-content:space-between;margin-top:20px" }, h("a", { href: "#placar", class: "muted" }, "Ver placar"),
-      h("button", { class: "ghost small", onclick: () => { if (confirm("Trocar o time deste celular?")) { store.set("time:" + S.code, null); render(); } } }, "Trocar time")));
+      h("div", { class: "row" }, h("button", { class: "ghost small", onclick: trocarSala }, "Sala " + S.code), h("button", { class: "ghost small", onclick: () => { if (confirm("Trocar o time deste celular?")) { store.set("time:" + S.code, null); render(); } } }, "Trocar time"))));
     return h("div", { class: "stack" }, parts);
   }
   const ATIVAS = ["liberada", "aberta", "feita"];
@@ -489,7 +490,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
     const key = e.tela + ":" + (e.t || "");
     const nova = key !== tvKey; tvKey = key;
     const top = h("div", { class: "tv-top" }, h("img", { src: "capa.jpg", alt: "" }), h("span", { class: "t" }, "Olimpíada dos Martin"),
-      h("span", { class: "code" }, "Sala ", h("b", null, S.code)));
+      h("span", { class: "code", style: "cursor:pointer", title: "Trocar sala", onclick: trocarSala }, "Sala ", h("b", null, S.code)));
     const body = h("div", { class: "tv-body" }, tvTela(e, nova));
     const out = [top, body];
     if (!actx) out.push(h("div", { class: "sound-gate", onclick: () => { tone(660, .2); render(); } }, h("div", null, h("b", null, "Toque pra começar"), "Isso libera os sons do telão")));
