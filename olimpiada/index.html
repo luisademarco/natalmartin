@@ -372,6 +372,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function viewHome() {
     return h("div", null,
       h("div", { class: "hero" }, h("img", { src: "capa.jpg", alt: "The Martins’ Christmas" }), h("h1", null, "Olimpíada dos Martin"), h("p", { class: "muted" }, "Natal de 2026")),
+      h("p", { class: "muted center", style: "font-size:.75rem;margin-top:18px;order:9" }, "versão 21/12-b"),
       h("nav", { class: "menu" },
         h("a", { href: "#time" }, h("span", { class: "i" }, "📱"), h("div", null, h("b", null, "Celular do time"), h("span", { class: "muted" }, "Responder, ver a mímica e receber missões"))),
         h("a", { href: "#placar" }, h("span", { class: "i" }, "🏆"), h("div", null, h("b", null, "Placar ao vivo"), h("span", { class: "muted" }, "Quem está na frente agora"))),
@@ -609,7 +610,13 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function loginJuiza() {
     const em = h("input", { type: "email", autocomplete: "username", placeholder: "teu e-mail" });
     const pw = h("input", { type: "password", autocomplete: "current-password", placeholder: "senha" });
-    const go = async () => { em.blur(); pw.blur(); try { S.user = await DB.signIn(em.value.trim(), pw.value); toast("Bem-vinda, juíza!"); load(); } catch (e) { toast("E-mail ou senha incorretos"); } };
+    const go = async () => {
+      em.blur(); pw.blur(); toast("Entrando…");
+      try {
+        S.user = await Promise.race([DB.signIn(em.value.trim(), pw.value), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 15000))]);
+        toast("Bem-vinda, juíza!"); lastSig = ""; if (S.code) load(); else render();
+      } catch (e) { toast(e && e.message === "timeout" ? "A conexão demorou demais. Tenta de novo." : "E-mail ou senha incorretos"); }
+    };
     pw.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
     return h("div", { class: "card stack" }, h("h2", null, "Entrar como juíza"), h("label", null, "E-mail"), em, h("label", null, "Senha"), pw, h("button", { class: "primary big", onclick: go }, "Entrar"), h("a", { href: "#", class: "muted center", style: "display:block" }, "Voltar"));
   }
@@ -851,8 +858,14 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   async function route() {
     const r = (location.hash || "").replace(/^#/, "");
     S.view = ["tv", "time", "placar", "juiza"].includes(r) ? r : "home";
-    if (S.view === "juiza" && DB && !S.user) { try { S.user = await DB.user(); } catch (e) {} }
-    if (S.view !== "home") { startRealtime(); if (S.code) { lastSig = ""; await load(); } else render(); } else render();
+    render();
+    if (S.view === "home") return;
+    startRealtime();
+    if (S.view === "juiza" && DB && !S.user) {
+      try { S.user = await Promise.race([DB.user(), new Promise((r) => setTimeout(() => r(null), 4000))]); } catch (e) {}
+    }
+    lastSig = "";
+    if (S.code) await load(); else render();
   }
   const _render = render;
   render = function () { _render(); avisoMissao(); };
