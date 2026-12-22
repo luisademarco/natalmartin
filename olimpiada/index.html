@@ -97,7 +97,48 @@ main { max-width: 640px; margin: 0 auto; padding: 18px 16px 60px; }
 .opt.sel { border-color: var(--gold); }
 .opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 20%, var(--surface2)); }
 .opt.wrong { opacity: .5; }
-.L0 { background: #E05A70; } .L1 { background: #5BA8E0; } .L2 { background: #E9B95A; } .L3 { background: #5CC48A; }
+.L0 { background: #E05A70; } .L1 { background: #5BA8E0; } .L2 { background: #E9B95A; } .L3 { background: #5CC48A; } .L4 { background: #C79BE0; }
+.tv-opts.longo .tv-opt { font-size: 2.5vh; padding: 1.6vh 1.6vw; }
+.tv-opts.cinco { grid-template-columns: 1fr 1fr 1fr; }
+.tv-opts.cinco .tv-opt { font-size: 3vh; }
+.tv-big.q-longa { font-size: 4.6vh !important; }
+/* quiz estilo Kahoot */
+.K0 { background: #E21B3C; } .K1 { background: #1368CE; } .K2 { background: #D89E00; } .K3 { background: #26890C; } .K4 { background: #864CBF; }
+.kopts { display: grid; gap: 10px; }
+.kopt { justify-content: flex-start; text-align: left; color: #fff; border: 0; min-height: 70px; padding: 14px 16px; font-size: 1.05rem; font-weight: 800; border-radius: 16px; gap: 12px; }
+.kopt .s { font-size: 1.5rem; width: 30px; text-align: center; flex: none; }
+.kres { font-family: "Young Serif", Georgia, serif; font-size: 2rem; text-align: center; padding: 18px; border-radius: 18px; color: #fff; }
+.kres.ok { background: #26890C; } .kres.no { background: #E21B3C; } .kres.zz { background: var(--surface2); color: var(--ink); }
+.kpts { font-family: "Young Serif", Georgia, serif; font-size: 2.8rem; color: var(--gold); text-align: center; line-height: 1.1; }
+.kwait { text-align: center; padding: 24px 10px; font-size: 1.2rem; font-weight: 700; }
+.kbar { height: 1.2vh; background: var(--surface); border-radius: 1vh; overflow: hidden; margin: 5vh auto 0; width: 60%; }
+.kbar span { display: block; height: 100%; background: var(--gold); animation: kbar linear forwards; }
+@keyframes kbar { from { width: 100%; } to { width: 0; } }
+.kgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6vh 1.4vw; margin-top: 3vh; }
+.kgrid.cinco { grid-template-columns: 1fr 1fr 1fr; }
+.kt { display: flex; align-items: center; gap: 1.4vw; padding: 2.6vh 1.8vw; border-radius: 1.6vh; color: #fff; font-weight: 800; font-size: 3.4vh; transition: opacity .4s; }
+.kgrid.longo .kt { font-size: 2.4vh; padding: 1.8vh 1.4vw; }
+.kt .s { font-size: 4.4vh; flex: none; }
+.kt .who { margin-left: auto; font-size: 3.4vh; white-space: nowrap; }
+.kt.off { opacity: .22; }
+.kt.right { box-shadow: 0 0 0 .6vh #fff; }
+.ktop { display: flex; align-items: center; gap: 2vw; margin-top: 2vh; }
+.ktop .q { flex: 1; font-family: "Young Serif", serif; font-size: 4.4vh; line-height: 1.15; text-align: center; }
+.ktimer { width: 13vh; height: 13vh; border-radius: 50%; background: var(--berry); color: #fff; display: grid; place-items: center; font-family: "Young Serif", serif; font-size: 5vh; flex: none; }
+.kcount { width: 13vh; text-align: center; font-size: 2.2vh; color: var(--muted); flex: none; }
+.kcount b { display: block; font-family: "Young Serif", serif; font-size: 6vh; color: var(--ink); line-height: 1; }
+.kgain { display: flex; justify-content: center; gap: 3vw; margin-top: 4vh; font-size: 3vh; }
+.kgain b { font-family: "Young Serif", serif; color: var(--gold); }
+.krank { max-width: 70vw; margin: 3vh auto 0; display: grid; gap: 1.6vh; }
+.krow { display: grid; grid-template-columns: 6vh 1fr 14vh 10vh; align-items: center; gap: 1.4vw; font-size: 3.2vh; }
+.krow .pos { font-family: "Young Serif", serif; font-size: 4vh; color: var(--muted); }
+.krow .nm { position: relative; padding: 1.6vh 1.6vw; border-radius: 1.4vh; overflow: hidden; background: var(--surface); font-weight: 800; }
+.krow .nm i { position: absolute; inset: 0 auto 0 0; background: var(--c); opacity: .35; transition: width 1.2s cubic-bezier(.2,1,.4,1); }
+.krow .nm span { position: relative; }
+.krow .tot { font-family: "Young Serif", serif; font-size: 4vh; text-align: right; }
+.krow .mv { font-size: 2.6vh; text-align: center; }
+.krow .mv.up { color: var(--ok); } .krow .mv.down { color: var(--bad); }
+.kpause { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(14,32,24,.85); font-family: "Young Serif", serif; font-size: 8vh; color: var(--gold); z-index: 60; }
 .vote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 12px; }
 .vote-grid button { flex-direction: column; background: var(--surface2); padding: 10px 4px; border-radius: 16px; font-size: .9rem; }
 .word { font-family: "Young Serif", serif; font-size: clamp(2.2rem, 11vw, 3.4rem); color: var(--gold); text-align: center; margin: 10px 0; line-height: 1.1; }
@@ -201,7 +242,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
 <main id="app"></main>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"></div>
-<script src="conteudo.js"></script>
+<script src="conteudo.js?v=22c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
 (function () {
@@ -242,7 +283,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2400); }
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const LETRAS = ["A", "B", "C", "D"];
+  const LETRAS = ["A", "B", "C", "D", "E"];
   function fmt(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function cd(fim, cls) { return h("span", { class: "cd " + (cls || ""), "data-fim": String(fim) }, fmt(fim - Date.now())); }
   setInterval(() => {
@@ -305,6 +346,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
       async addPontos(rows) { ok(await sb.from("pontos").insert(rows)); },
       async delPonto(id) { ok(await sb.from("pontos").delete().eq("id", id)); },
       async respostas(c, rodada) { return ok(await sb.from("respostas").select("*").eq("sala", c).eq("rodada", rodada).order("criado_em")); },
+      async respostasPrefixo(c, pre) { return ok(await sb.from("respostas").select("*").eq("sala", c).like("rodada", pre + "%").order("criado_em")); },
       async responder(row) { ok(await sb.from("respostas").insert(row)); },
       async missoes(c) { return ok(await sb.from("missoes").select("*").eq("sala", c).order("liberada_em")); },
       async liberar(row) { ok(await sb.from("missoes").insert(row)); },
@@ -322,7 +364,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   try { DB = window.MOCK_DB || supabaseDB(); } catch (e) { console.error(e); }
 
   /* ================= estado ================= */
-  const S = { code: store.get("sala", ""), sala: null, times: [], pontos: [], missoes: [], respostas: [], user: null, loaded: false,
+  const S = { code: store.get("sala", ""), sala: null, times: [], pontos: [], missoes: [], respostas: [], quizResp: [], user: null, loaded: false,
     tab: store.get("tab", "times"), view: "home" };
   const estado = () => (S.sala && S.sala.estado) || { tela: "inicio" };
   const timeById = (id) => S.times.find((t) => t.id === id);
@@ -348,6 +390,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
           S.times = times || []; S.pontos = pontos || []; S.missoes = missoes || [];
           const e = sala.estado || {};
           S.respostas = e.rodada ? (await limite(DB.respostas(S.code, e.rodada))) || [] : [];
+          S.quizResp = e.tela === "quiz" && e.auto && e.sessao ? (await limite(DB.respostasPrefixo(S.code, "kq-" + e.sessao + "-"))) || [] : [];
         } else { S.times = []; S.pontos = []; S.missoes = []; S.respostas = []; }
         S.loaded = true; S.erro = "";
       } catch (e) { console.error(e); S.erro = (e && (e.message || e.error_description)) || String(e); S.loaded = true; }
@@ -356,7 +399,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
     const again = loading.again; loading = null;
     if (again) return load();
     // Só redesenha se algo mudou, pra não reiniciar as animações da TV
-    const sig = JSON.stringify([S.code, !!S.user, S.sala, S.times, S.pontos, S.missoes, S.respostas, S.erro || ""]);
+    const sig = JSON.stringify([S.code, !!S.user, S.sala, S.times, S.pontos, S.missoes, S.respostas, S.quizResp, S.erro || ""]);
     if (sig === lastSig && S.view === lastView) return;
     lastSig = sig; lastView = S.view;
     render();
@@ -419,7 +462,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function viewHome() {
     return h("div", null,
       h("div", { class: "hero" }, h("img", { src: "capa.jpg", alt: "The Martins’ Christmas" }), h("h1", null, "Olimpíada dos Martin"), h("p", { class: "muted" }, "Natal de 2026")),
-      h("p", { class: "muted center", style: "font-size:.75rem;margin-top:18px;order:9" }, "versão 21/12-e"),
+      h("p", { class: "muted center", style: "font-size:.75rem;margin-top:18px;order:9" }, "versão 22/12-c"),
       h("nav", { class: "menu" },
         h("a", { href: "#time" }, h("span", { class: "i" }, "📱"), h("div", null, h("b", null, "Celular do time"), h("span", { class: "muted" }, "Responder, ver a mímica e receber missões"))),
         h("a", { href: "#placar" }, h("span", { class: "i" }, "🏆"), h("div", null, h("b", null, "Placar ao vivo"), h("span", { class: "muted" }, "Quem está na frente agora"))),
@@ -480,6 +523,71 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
     return h("div", { class: "stack" }, parts);
   }
   const ATIVAS = ["liberada", "aberta", "feita"];
+
+  /* ---------- quiz estilo Kahoot ---------- */
+  const SHAPES = ["▲", "◆", "●", "■", "★"];
+  const QFASE = { revelacao: 7000, ranking: 7000 };
+  const qDurPergunta = (q) => Math.min(10000, 4000 + (q ? q.pergunta.length : 0) * 40);
+  const rodadaQuiz = (e, i) => "kq-" + e.sessao + "-" + i;
+  const parseResp = (r) => { const [a, b] = String(r.resposta).split("|"); return { i: Number(a), ms: Number(b) || 0 }; };
+  const quizAte = (e) => (["revelacao", "ranking", "podio"].includes(e.fase) ? e.idx : e.idx - 1);
+  // Placar do quiz até a pergunta ateIdx (inclusive): até 1000 por acerto, mais rápido vale mais, + bônus de sequência
+  function quizPlacar(e, ateIdx) {
+    const T = (C.tempos.quiz || 30) * 1000;
+    const by = {}; S.times.forEach((t) => (by[t.id] = { time: t, total: 0, streak: 0, ultimo: null }));
+    for (let i = e.inicio || 0; i <= ateIdx; i++) {
+      const q = C.quiz[i]; if (!q) continue;
+      S.times.forEach((t) => {
+        const o = by[t.id]; const r = S.quizResp.find((x) => x.rodada === rodadaQuiz(e, i) && x.time_id === t.id);
+        let ganho = 0, resp = null;
+        if (r) {
+          const pr = parseResp(r); resp = pr.i;
+          if (pr.i === q.correta) { o.streak++; ganho = Math.round(1000 * (1 - Math.min(pr.ms, T) / T / 2)) + Math.min((o.streak - 1) * 100, 500); }
+          else o.streak = 0;
+        } else o.streak = 0;
+        o.total += ganho; if (i === ateIdx) o.ultimo = { ganho, resp };
+      });
+    }
+    return Object.values(by).sort((a, b) => b.total - a.total || a.time.ordem - b.time.ordem);
+  }
+  // Aparelho que comanda o quiz (o da juíza que apertou Começar)
+  const DEVICE = store.get("device", null) || (() => { const id = Math.random().toString(36).slice(2, 10); store.set("device", id); return id; })();
+  let wakeLock = null;
+  async function manterTelaAcesa() { try { if ("wakeLock" in navigator && !wakeLock && !document.hidden) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); } } catch (err) {} }
+  let driving = false;
+  async function quizDriver() {
+    const e = estado();
+    if (driving || !S.user || !S.sala || e.tela !== "quiz" || !e.auto || e.driver !== DEVICE || e.pausado) return;
+    manterTelaAcesa();
+    const now = Date.now(), T = (C.tempos.quiz || 30) * 1000;
+    let patch = null;
+    if (e.fase === "pergunta" && now >= e.fim) patch = { fase: "responder", rodada_aberta: e.rodada, abriu: now, fim: now + T };
+    else if (e.fase === "responder") {
+      const n = S.respostas.filter((r) => r.rodada === e.rodada).length;
+      if (now >= e.fim || (S.times.length && n >= S.times.length)) patch = { fase: "revelacao", rodada_aberta: null, fim: now + QFASE.revelacao };
+    }
+    else if (e.fase === "revelacao" && now >= e.fim) patch = e.idx >= C.quiz.length - 1 ? { fase: "podio", fim: 0 } : { fase: "ranking", fim: now + QFASE.ranking };
+    else if (e.fase === "ranking" && now >= e.fim) { const i = e.idx + 1; patch = { fase: "pergunta", idx: i, rodada: rodadaQuiz(e, i), rodada_aberta: null, fim: now + qDurPergunta(C.quiz[i]) }; }
+    else if (e.fase === "podio" && !e.lancado) {
+      driving = true;
+      try {
+        const pl = quizPlacar(e, e.idx), vals = C.pontos.quizColocacao || [6, 4, 2];
+        const rows = pl.map((x, k) => (vals[k] ? pts(x.time.id, vals[k], "prova", "Quiz da família · " + (k + 1) + "º lugar") : null)).filter(Boolean);
+        if (rows.length) await DB.addPontos(rows);
+        await DB.estado(S.code, { ...estado(), lancado: true, t: Date.now() });
+        await load();
+      } catch (err) { console.error(err); toast("Ops no quiz: " + (err.message || err)); }
+      driving = false; return;
+    }
+    if (!patch) return;
+    driving = true;
+    try { await DB.estado(S.code, { ...e, ...patch, t: Date.now() }); await load(); }
+    catch (err) { console.error(err); toast("Ops no quiz: " + (err.message || err)); }
+    driving = false;
+  }
+  setInterval(quizDriver, 400);
+  document.addEventListener("visibilitychange", () => { const e = estado(); if (!document.hidden && e.tela === "quiz" && e.auto && e.driver === DEVICE) manterTelaAcesa(); });
+  const vistoEm = {};
   const missaoAtivaDo = (tid) => S.missoes.find((m) => m.time_id === tid && ATIVAS.includes(m.status));
   function cardMissao(m) {
     const lim = (C.tempos.missao || 300) * 1000;
@@ -497,6 +605,31 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function atividadeTime(t) {
     const e = estado();
     const box = (...k) => h("div", { class: "card stack" }, ...k);
+    if (e.tela === "quiz" && e.auto) {
+      const q = C.quiz[e.idx]; if (!q) return box(h("p", null, "Carregando pergunta…"));
+      const kick = h("div", { class: "kicker" }, "Quiz da família · " + (e.idx + 1) + " de " + C.quiz.length);
+      if (e.pausado) return box(kick, h("p", { class: "kwait" }, "Quiz pausado ⏸️"));
+      if (e.fase === "pergunta") return box(kick, h("p", { class: "muted" }, "Prepara!"), h("h2", { style: "font-size:1.5rem" }, q.pergunta));
+      if (e.fase === "responder") {
+        if (!vistoEm[e.rodada]) vistoEm[e.rodada] = Date.now();
+        const r = S.respostas.find((x) => x.rodada === e.rodada && x.time_id === t.id);
+        if (r) { const pr = parseResp(r); return box(kick, h("h2", { style: "font-size:1.2rem" }, q.pergunta), h("div", { class: "kopt K" + pr.i, style: "display:flex;align-items:center" }, h("span", { class: "s" }, SHAPES[pr.i]), q.opcoes[pr.i]), h("p", { class: "kwait" }, "Resposta enviada! Olho na TV 👀")); }
+        const aberta = e.rodada_aberta === e.rodada;
+        return box(kick, h("h2", { style: "font-size:1.2rem" }, q.pergunta), h("p", { class: "center" }, h("span", { class: "big-cd", style: "font-size:2rem;margin:0" }, cd(e.fim))),
+          h("div", { class: "kopts" }, q.opcoes.map((o, i) => h("button", { class: "kopt K" + i, disabled: !aberta, onclick: () => {
+            const ms = Math.max(0, Date.now() - (vistoEm[e.rodada] || Date.now()));
+            if (navigator.vibrate) navigator.vibrate(40);
+            run(() => DB.responder({ sala: S.code, time_id: t.id, rodada: e.rodada, resposta: i + "|" + ms }));
+          } }, h("span", { class: "s" }, SHAPES[i]), o))));
+      }
+      const pl = quizPlacar(e, quizAte(e)); const me = pl.find((x) => x.time.id === t.id); const pos = pl.indexOf(me) + 1;
+      if (e.fase === "podio") { const vals = C.pontos.quizColocacao || [6, 4, 2];
+        return box(kick, h("p", { class: "kres " + (pos === 1 ? "ok" : "zz") }, pos === 1 ? "Campeões do quiz! 🏆" : "Vocês ficaram em " + pos + "º"), h("p", { class: "muted center" }, (me ? me.total : 0) + " pontos no quiz"), vals[pos - 1] ? h("p", { class: "kpts" }, "+" + vals[pos - 1] + " na Olimpíada") : null); }
+      const u = me && me.ultimo; const acertou = u && u.resp === q.correta;
+      return box(kick, h("p", { class: "kres " + (acertou ? "ok" : u && u.resp != null ? "no" : "zz") }, acertou ? "Correto! 🎉" : u && u.resp != null ? "Incorreto 😬" : "Não responderam 😴"),
+        acertou ? h("p", { class: "kpts" }, "+" + u.ganho) : h("p", { class: "muted center" }, "A certa era: " + LETRAS[q.correta] + ") " + q.opcoes[q.correta]),
+        h("p", { class: "muted center" }, (me ? me.total : 0) + " pontos no quiz · " + pos + "º lugar"));
+    }
     if (e.tela === "quiz") {
       const q = C.quiz[e.idx]; if (!q) return box(h("p", null, "Pergunta não encontrada."));
       const r = minhaResposta(t.id); const aberta = e.rodada_aberta === e.rodada;
@@ -557,21 +690,76 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
       card.style.setProperty("--c", t.cor); return card;
     }));
   }
+  let suspenseTimer = null;
+  function pararSuspense() { clearTimeout(suspenseTimer); suspenseTimer = null; }
+  function suspense(fim) {
+    pararSuspense(); let k = 0;
+    const passo = () => { const left = fim - Date.now(); if (left <= 0 || estado().fase !== "responder") return pararSuspense(); const urg = left < 5000; tone(k % 2 ? 392 : 523, .12, "triangle", urg ? .08 : .045); if (k % 4 === 0) tone(196, .22, "sine", .05); k++; suspenseTimer = setTimeout(passo, urg ? 250 : 500); };
+    passo();
+  }
+  function tvQuiz(e, nova) {
+    const q = C.quiz[e.idx]; if (!q) return h("p", { class: "tv-big" }, "…");
+    if (e.fase !== "responder" || e.pausado) pararSuspense();
+    const head = h("div", { class: "kicker center", style: "font-size:2.2vh" }, "Quiz da família · pergunta " + (e.idx + 1) + " de " + C.quiz.length);
+    const pausa = e.pausado ? h("div", { class: "kpause" }, "Pausado ⏸️") : null;
+    const grid = (fase) => {
+      const marcados = {}; if (fase !== "responder") S.respostas.filter((r) => r.rodada === e.rodada).forEach((r) => { const pr = parseResp(r); const t = timeById(r.time_id); if (t) (marcados[pr.i] = marcados[pr.i] || []).push(emojiDe(t)); });
+      return h("div", { class: "kgrid" + (q.opcoes.length > 4 ? " cinco" : "") + (q.opcoes.some((o) => o.length > 45) ? " longo" : "") }, q.opcoes.map((o, i) => {
+        let cls = "kt K" + i; if (fase !== "responder") cls += i === q.correta ? " right" : " off";
+        return h("div", { class: cls }, h("span", { class: "s" }, SHAPES[i]), h("span", null, o), fase !== "responder" && marcados[i] ? h("span", { class: "who" }, marcados[i].join(" ")) : null);
+      }));
+    };
+    if (e.fase === "pergunta") {
+      if (nova) { ding(); }
+      const dur = Math.max(0, e.fim - Date.now());
+      return h("div", null, head, h("p", { class: "tv-big" + (q.pergunta.length > 90 ? " q-longa" : ""), style: "margin-top:4vh" }, q.pergunta), h("div", { class: "kbar" }, h("span", { style: "animation-duration:" + dur + "ms" })), pausa);
+    }
+    if (e.fase === "responder") {
+      if (nova && !e.pausado) suspense(e.fim);
+      const n = S.respostas.filter((r) => r.rodada === e.rodada).length;
+      return h("div", null, head, h("div", { class: "ktop" }, h("div", { class: "ktimer" }, h("span", { class: "cd", "data-fim": String(e.fim) }, fmt(e.fim - Date.now()))),
+        h("p", { class: "q" }, q.pergunta), h("div", { class: "kcount" }, h("b", null, n), "de " + S.times.length + " times")), grid("responder"), pausa);
+    }
+    const pl = quizPlacar(e, quizAte(e));
+    if (e.fase === "revelacao") {
+      if (nova) { const alguem = pl.some((x) => x.ultimo && x.ultimo.resp === q.correta); if (alguem) { fanfare(); confetti(70); } else ding(); }
+      return h("div", null, head, h("p", { class: "tv-big q-longa", style: "margin-top:2vh" }, q.pergunta), grid("revelacao"),
+        h("div", { class: "kgain" }, pl.map((x) => h("span", null, emojiDe(x.time) + " " + x.time.nome + " ", h("b", null, x.ultimo && x.ultimo.ganho ? "+" + x.ultimo.ganho : "0")))), pausa);
+    }
+    if (e.fase === "ranking") {
+      const antes = quizPlacar(e, e.idx - 1).map((x) => x.time.id); const max = Math.max(1, ...pl.map((x) => x.total));
+      return h("div", null, h("p", { class: "tv-big", style: "font-size:5vh" }, "Placar do quiz"),
+        h("div", { class: "krank" }, pl.map((x, k) => { const a = antes.indexOf(x.time.id); const mv = e.idx > (e.inicio || 0) && a >= 0 ? a - k : 0;
+          const bar = h("i", { style: "width:" + Math.round((x.total / max) * 100) + "%" });
+          const row = h("div", { class: "krow" }, h("span", { class: "pos" }, k + 1 + "º"), h("div", { class: "nm" }, bar, h("span", null, emojiDe(x.time) + " " + x.time.nome)), h("span", { class: "tot" }, x.total), h("span", { class: "mv " + (mv > 0 ? "up" : mv < 0 ? "down" : "") }, mv > 0 ? "▲ " + mv : mv < 0 ? "▼ " + -mv : ""));
+          row.style.setProperty("--c", x.time.cor); return row; })), pausa);
+    }
+    if (e.fase === "podio") {
+      if (nova) { setTimeout(() => { fanfare(); confetti(220); }, 600); }
+      const vals = C.pontos.quizColocacao || [6, 4, 2];
+      return h("div", null, h("p", { class: "tv-big", style: "font-size:5.4vh" }, "Fim do quiz! 🏆"),
+        h("div", { class: "tv-teams", style: "margin-top:4vh" }, pl.map((x, k) => { const c = h("div", { class: "tv-team" }, h("div", { class: "em" }, k + 1 + "º"), h("h2", null, emojiDe(x.time) + " " + x.time.nome), h("p", { class: "muted", style: "font-size:2.6vh" }, x.total + " pontos no quiz"), vals[k] ? h("div", { class: "pts" }, "+" + vals[k], h("small", null, "na Olimpíada")) : null);
+          c.style.setProperty("--c", x.time.cor); return c; })));
+    }
+    return h("p", { class: "tv-big" }, "…");
+  }
   function tvTela(e, nova) {
+    if (e.tela !== "quiz") pararSuspense();
     switch (e.tela) {
       case "sorteio":
         if (nova) { setTimeout(() => { fanfare(); confetti(120); }, (S.times.reduce((n, t) => Math.max(n, t.membros.length), 0) * S.times.length) * 450 + 900); }
         return h("div", null, h("p", { class: "tv-big", style: "font-size:5vh;margin-bottom:4vh" }, "Os times da Olimpíada!"), tvTimes(false, nova));
       case "placar": return h("div", null, h("p", { class: "tv-big", style: "font-size:5vh;margin-bottom:4vh" }, "Placar"), tvTimes(true, false));
       case "quiz": {
+        if (e.auto) return tvQuiz(e, nova);
         const q = C.quiz[e.idx]; if (!q) return h("p", { class: "tv-big" }, "…");
         const aberta = e.rodada_aberta === e.rodada;
         if (nova && aberta) ding();
         const porOpcao = {}; S.respostas.forEach((r) => { (porOpcao[r.resposta] = porOpcao[r.resposta] || []).push(timeById(r.time_id)); });
         return h("div", null, h("div", { class: "kicker center", style: "font-size:2.2vh" }, "Quiz da família · pergunta " + (e.idx + 1)),
-          h("p", { class: "tv-big", style: "font-size:6vh;margin-top:1vh" }, q.pergunta),
+          h("p", { class: "tv-big" + (q.pergunta.length > 90 ? " q-longa" : ""), style: "font-size:6vh;margin-top:1vh" }, q.pergunta),
           aberta ? h("p", { class: "tv-cd", style: "font-size:6vh;margin-top:2vh" }, cd(e.fim)) : null,
-          h("div", { class: "tv-opts" }, q.opcoes.map((o, i) => {
+          h("div", { class: "tv-opts" + (q.opcoes.some((o) => o.length > 45) ? " longo" : "") + (q.opcoes.length > 4 ? " cinco" : "") }, q.opcoes.map((o, i) => {
             let cls = "tv-opt"; if (e.revelado) cls += i === q.correta ? " right" : " wrong";
             return h("div", { class: cls }, h("span", { class: "l L" + i }, LETRAS[i]), o, e.revelado ? h("span", { class: "who" }, (porOpcao[String(i)] || []).filter(Boolean).map(emojiDe).join(" ")) : null);
           })),
@@ -726,28 +914,40 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
 
   // Quiz
   function jQuiz() {
-    const e = estado(); const atual = e.tela === "quiz" ? e : null;
+    const e = estado(); const ativo = e.tela === "quiz" && e.auto;
     const parts = [];
-    if (atual) {
-      const q = C.quiz[atual.idx]; const aberta = atual.rodada_aberta === atual.rodada;
-      const motivo = "Quiz · pergunta " + (atual.idx + 1);
-      parts.push(h("div", { class: "card stack" }, h("div", { class: "kicker" }, "No telão agora · pergunta " + (atual.idx + 1)), h("h3", null, q.pergunta),
-        h("p", null, "Resposta certa: ", h("b", { style: "color:var(--ok)" }, LETRAS[q.correta] + ") " + q.opcoes[q.correta])),
-        aberta ? h("p", null, "Tempo: ", cd(atual.fim)) : null,
-        h("ul", { class: "list" }, S.times.map((t) => { const r = S.respostas.find((x) => x.time_id === t.id);
-          return h("li", null, h("span", { class: "grow" }, emojiDe(t) + " " + t.nome), r ? h("b", { style: "color:" + (Number(r.resposta) === q.correta ? "var(--ok)" : "var(--bad)") }, LETRAS[Number(r.resposta)]) : h("span", { class: "muted" }, "…")); })),
-        aberta ? h("button", { class: "primary", onclick: () => setEstado({ rodada_aberta: null, revelado: true }) }, "Encerrar e revelar") : null,
-        atual.revelado && !jaLancado(motivo) ? h("button", { class: "gold", onclick: () => {
-          const certos = S.respostas.filter((r) => Number(r.resposta) === q.correta);
-          if (!certos.length) return toast("Nenhum time acertou");
-          const rows = certos.map((r, i) => pts(r.time_id, C.pontos.quizAcerto + (i === 0 ? C.pontos.quizRapido : 0), "prova", motivo + (i === 0 ? " (mais rápido)" : "")));
-          run(() => DB.addPontos(rows), "Pontos lançados!");
-        } }, "Lançar pontos") : null,
-        atual.revelado && jaLancado(motivo) ? h("p", { class: "badge ok" }, "Pontos lançados ✓") : null));
+    const FASES = { pergunta: "mostrando a pergunta", responder: "times respondendo", revelacao: "revelando a resposta", ranking: "placar do quiz", podio: "pódio do quiz" };
+    if (ativo) {
+      const q = C.quiz[e.idx] || { pergunta: "", opcoes: [], correta: 0 }; const souEu = e.driver === DEVICE;
+      const pl = quizPlacar(e, quizAte(e));
+      parts.push(h("div", { class: "card stack", style: "border-color:var(--gold)" },
+        h("div", { class: "kicker" }, "Quiz rodando · pergunta " + (e.idx + 1) + " de " + C.quiz.length + " · " + (e.pausado ? "pausado" : FASES[e.fase] || "")),
+        h("h3", null, q.pergunta),
+        h("p", null, "Certa: ", h("b", { style: "color:var(--ok)" }, LETRAS[q.correta] + ") " + (q.opcoes[q.correta] || ""))),
+        e.fase === "responder" || e.fase === "pergunta" ? h("p", null, "Tempo: ", cd(e.fim)) : null,
+        h("ul", { class: "list" }, S.times.map((t) => { const r = S.respostas.find((x) => x.rodada === e.rodada && x.time_id === t.id); const tot = pl.find((x) => x.time.id === t.id);
+          return h("li", null, h("span", { class: "grow" }, emojiDe(t) + " " + t.nome), r ? h("b", null, LETRAS[parseResp(r).i]) : h("span", { class: "muted" }, "…"), h("span", { class: "badge" }, (tot ? tot.total : 0) + " pts")); })),
+        souEu ? h("p", { class: "muted" }, "Este aparelho é quem faz o quiz avançar: deixa esta tela aberta e o celular desbloqueado até o fim.")
+          : h("div", { class: "stack" }, h("p", { class: "muted" }, "O quiz está sendo comandado por outro aparelho."), h("button", { class: "ghost", onclick: () => setEstado({ driver: DEVICE }) }, "Assumir o comando neste aparelho")),
+        h("div", { class: "row" },
+          e.pausado ? h("button", { class: "gold", onclick: () => { manterTelaAcesa(); setEstado({ pausado: false, fim: Date.now() + (e.resta || 3000), rodada_aberta: e.fase === "responder" ? e.rodada : null }); } }, "▶ Continuar")
+            : h("button", { class: "ghost", disabled: e.fase === "podio", onclick: () => setEstado({ pausado: true, resta: Math.max(0, (e.fim || 0) - Date.now()), rodada_aberta: null }) }, "⏸ Pausar"),
+          h("button", { class: "ghost", disabled: e.pausado || e.fase === "podio", onclick: () => setEstado({ fim: Date.now() }) }, "⏭ Avançar"),
+          h("button", { class: "ghost", onclick: () => { if (confirm(e.fase === "podio" ? "Voltar o telão pro placar?" : "Encerrar o quiz agora? Os pontos da Olimpíada só entram se chegar ao pódio.")) setEstado({ tela: "placar" }, true); } }, e.fase === "podio" ? "Voltar pro placar" : "Encerrar"))));
     }
-    parts.push(h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Perguntas"),
-      h("ul", { class: "list" }, C.quiz.map((q, i) => h("li", null, h("span", { class: "grow" }, i + 1 + ". " + q.pergunta), jaLancado("Quiz · pergunta " + (i + 1)) ? h("span", { class: "badge ok" }, "✓") : null,
-        h("button", { class: "small", onclick: () => { const rod = "quiz-" + (i + 1); setEstado({ tela: "quiz", idx: i, rodada: rod, rodada_aberta: rod, revelado: false, fim: Date.now() + C.tempos.quiz * 1000 }, true); } }, "Abrir"))))));
+    const sel = h("select", { "aria-label": "Começar da pergunta" }, C.quiz.map((q, i) => h("option", { value: String(i) }, "Começar da pergunta " + (i + 1))));
+    parts.push(h("div", { class: "card stack" }, h("h3", null, "Quiz estilo Kahoot"),
+      h("p", { class: "muted" }, C.quiz.length + " perguntas, " + (C.tempos.quiz || 30) + " s pra responder cada. Tudo avança sozinho: pergunta, respostas, revelação e placar. No fim, a colocação vale " + (C.pontos.quizColocacao || [6, 4, 2]).join(", ") + " pontos na Olimpíada."),
+      sel,
+      h("button", { class: "primary big", onclick: () => {
+        if (!S.times.length) return toast("Sorteia os times antes");
+        if (ativo && !confirm("Já tem um quiz rodando. Começar de novo do zero?")) return;
+        const i = Number(sel.value) || 0; const sessao = Math.random().toString(36).slice(2, 8);
+        manterTelaAcesa();
+        setEstado({ tela: "quiz", auto: true, driver: DEVICE, sessao, inicio: i, idx: i, fase: "pergunta", rodada: "kq-" + sessao + "-" + i, rodada_aberta: null, fim: Date.now() + qDurPergunta(C.quiz[i]), lancado: false, pausado: false }, true);
+      } }, ativo ? "Recomeçar quiz" : "▶ Começar quiz")));
+    parts.push(h("details", { class: "card" }, h("summary", { style: "cursor:pointer;font-weight:700" }, "Ver perguntas e respostas"),
+      h("ul", { class: "list", style: "margin-top:8px" }, C.quiz.map((q, i) => h("li", null, h("span", { class: "grow" }, i + 1 + ". " + q.pergunta + " → ", h("b", { style: "color:var(--ok)" }, LETRAS[q.correta] + ") " + q.opcoes[q.correta])))))));
     return h("div", { class: "stack" }, parts);
   }
 
