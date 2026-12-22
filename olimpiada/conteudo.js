@@ -22,7 +22,8 @@ window.CONTEUDO = {
     mimica: 2,              // por palavra adivinhada
     objeto: 1,              // por objeto encontrado primeiro
     missao: 1,              // por missão surpresa confirmada
-    grito: 1                // grito de guerra
+    grito: 1,               // grito de guerra
+    chocolate: 3            // time de quem abrir o chocolate (e come a sobremesa do almoço primeiro)
   },
 
   tempos: {
@@ -35,9 +36,29 @@ window.CONTEUDO = {
   provas: [
     { id: "criquete", nome: "Críquete", tipo: "colocacao" },
     { id: "tesouro", nome: "Caça ao tesouro natalina", tipo: "colocacao" },
+    { id: "chocolate", nome: "Jogo do chocolate da Oma", tipo: "vencedor" },
     { id: "copos", nome: "Bolinha nos copos", tipo: "copos", copos: [1, 2, 3, 4, 5, 6] },
     { id: "dorminhoco", nome: "Dorminhoco", tipo: "dorminhoco" },
     { id: "torta", nome: "Torta na cara", tipo: "torta" }
+  ],
+
+  // CRONOGRAMA DO DIA 25 (aparece na tela inicial, no placar e no telão)
+  cronograma: [
+    { hora: "08:00", fim: "09:30", titulo: "Café da manhã", desc: "Servido até as 9h" },
+    { hora: "09:30", fim: "10:00", titulo: "Abertura", desc: "Sorteio dos times e grito de guerra", destaque: true },
+    { hora: "10:00", fim: "11:30", titulo: "Críquete", desc: "Pra aquecer" },
+    { hora: "11:30", fim: "12:30", titulo: "Livre e preparo do almoço", desc: "Fiquem de olho nas missões surpresa" },
+    { hora: "12:30", fim: "13:30", titulo: "Almoço", refeicao: true },
+    { hora: "13:30", fim: "14:30", titulo: "Jogo do chocolate da Oma", desc: "Quem abrir o chocolate, o time come a sobremesa do almoço primeiro" },
+    { hora: "14:30", fim: "15:30", titulo: "Bolinha nos copos", desc: "Quicando 1, 2 e 3 vezes. Dá pra jogar sentado" },
+    { hora: "15:30", fim: "16:30", titulo: "Caça ao tesouro natalina" },
+    { hora: "16:30", fim: "17:30", titulo: "Torta na cara", desc: "Com mangueirada no final" },
+    { hora: "17:30", fim: "18:30", titulo: "Banho e descanso" },
+    { hora: "18:30", fim: "19:30", titulo: "Dorminhoco" },
+    { hora: "19:30", fim: "20:45", titulo: "Na sala: quiz, mímica, caça ao objeto e Quem é mais...?", desc: "Todo mundo arrumado e sentado" },
+    { hora: "20:45", fim: "21:00", titulo: "Pódio e Troféu dos Martin", destaque: true },
+    { hora: "21:00", fim: "23:00", titulo: "Ceia", desc: "O time campeão serve a sobremesa primeiro", refeicao: true },
+    { hora: "23:00", fim: "23:59", titulo: "Troca do amigo secreto" }
   ],
 
   // QUIZ DA FAMÍLIA
