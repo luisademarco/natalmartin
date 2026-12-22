@@ -97,7 +97,11 @@ main { max-width: 640px; margin: 0 auto; padding: 18px 16px 60px; }
 .opt.sel { border-color: var(--gold); }
 .opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 20%, var(--surface2)); }
 .opt.wrong { opacity: .5; }
-.L0 { background: #E05A70; } .L1 { background: #5BA8E0; } .L2 { background: #E9B95A; } .L3 { background: #5CC48A; }
+.L0 { background: #E05A70; } .L1 { background: #5BA8E0; } .L2 { background: #E9B95A; } .L3 { background: #5CC48A; } .L4 { background: #C79BE0; }
+.tv-opts.longo .tv-opt { font-size: 2.5vh; padding: 1.6vh 1.6vw; }
+.tv-opts.cinco { grid-template-columns: 1fr 1fr 1fr; }
+.tv-opts.cinco .tv-opt { font-size: 3vh; }
+.tv-big.q-longa { font-size: 4.6vh !important; }
 .vote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 12px; }
 .vote-grid button { flex-direction: column; background: var(--surface2); padding: 10px 4px; border-radius: 16px; font-size: .9rem; }
 .word { font-family: "Young Serif", serif; font-size: clamp(2.2rem, 11vw, 3.4rem); color: var(--gold); text-align: center; margin: 10px 0; line-height: 1.1; }
@@ -172,6 +176,25 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
 @keyframes fadeIn { to { opacity: 1; } }
 .sound-gate { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(14,32,24,.92); font-size: 3.4vh; text-align: center; cursor: pointer; }
 .sound-gate b { display: block; font-family: "Young Serif", serif; font-size: 6vh; color: var(--gold); }
+
+/* cronograma */
+.crono { list-style: none; margin: 0; padding: 0; }
+.crono li { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.crono li:first-child { border-top: 0; }
+.crono .h { font-family: "Young Serif", Georgia, serif; color: var(--gold); font-size: 1.05rem; }
+.crono .t { font-weight: 700; }
+.crono .d { color: var(--muted); font-size: .9rem; }
+.crono li.ref .t::before { content: "🍽️ "; }
+.crono li.dest .t { color: var(--gold); }
+.crono li.agora { background: color-mix(in srgb, var(--gold) 16%, transparent); border-radius: 12px; padding-left: 8px; padding-right: 8px; border-top-color: transparent; }
+.crono li.agora .t::after { content: "  · agora"; color: var(--gold); font-size: .8rem; }
+.crono li.passou { opacity: .45; }
+.tv-crono { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vh 3vw; margin-top: 2vh; }
+.tv-crono .it { display: flex; gap: 1.4vw; align-items: baseline; padding: 1vh 1.2vw; border-radius: 1.4vh; font-size: 2.8vh; }
+.tv-crono .it b { font-family: "Young Serif", serif; color: var(--gold); min-width: 9vh; }
+.tv-crono .it.agora { background: color-mix(in srgb, var(--gold) 20%, var(--surface)); box-shadow: 0 0 0 .3vh var(--gold); }
+.tv-crono .it.passou { opacity: .4; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .pod, .champ { opacity: 1; }
@@ -223,7 +246,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2400); }
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const LETRAS = ["A", "B", "C", "D"];
+  const LETRAS = ["A", "B", "C", "D", "E"];
   function fmt(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function cd(fim, cls) { return h("span", { class: "cd " + (cls || ""), "data-fim": String(fim) }, fmt(fim - Date.now())); }
   setInterval(() => {
@@ -371,16 +394,42 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   }
   document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender) render(); }, 0));
 
+  /* ---------- cronograma ---------- */
+  const DIA = "2026-12-25";
+  function cronoEstado(it, i, lista) {
+    const hoje = new Date(); const ymd = hoje.getFullYear() + "-" + String(hoje.getMonth() + 1).padStart(2, "0") + "-" + String(hoje.getDate()).padStart(2, "0");
+    if (ymd !== DIA) return "";
+    const min = hoje.getHours() * 60 + hoje.getMinutes();
+    const toMin = (t) => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
+    const ini = toMin(it.hora), fim = toMin(it.fim || (lista[i + 1] ? lista[i + 1].hora : "23:59"));
+    if (min >= ini && min < fim) return "agora";
+    if (min >= fim) return "passou";
+    return "";
+  }
+  function cronogramaCard() {
+    const lista = C.cronograma || [];
+    if (!lista.length) return null;
+    return h("div", { class: "card" }, h("h2", { style: "font-size:1.35rem;margin-bottom:6px" }, "Cronograma do dia 25"),
+      h("ul", { class: "crono" }, lista.map((it, i) => {
+        const st = cronoEstado(it, i, lista);
+        return h("li", { class: [it.refeicao ? "ref" : "", it.destaque ? "dest" : "", st].join(" ").trim() },
+          h("span", { class: "h" }, it.hora.replace(":00", "h").replace(":", "h")),
+          h("div", null, h("div", { class: "t" }, it.titulo), it.desc ? h("div", { class: "d" }, it.desc) : null));
+      })));
+  }
+  setInterval(() => { if (S.view === "home" || S.view === "placar" || (S.view === "tv" && estado().tela === "cronograma")) { const a = document.activeElement; if (!(a && /INPUT|SELECT/.test(a.tagName))) render(); } }, 60000);
+
   /* ---------- início ---------- */
   function viewHome() {
     return h("div", null,
       h("div", { class: "hero" }, h("img", { src: "capa.jpg", alt: "The Martins’ Christmas" }), h("h1", null, "Olimpíada dos Martin"), h("p", { class: "muted" }, "Natal de 2026")),
-      h("p", { class: "muted center", style: "font-size:.75rem;margin-top:18px;order:9" }, "versão 21/12-d"),
+      h("p", { class: "muted center", style: "font-size:.75rem;margin-top:18px;order:9" }, "versão 22/12-a"),
       h("nav", { class: "menu" },
         h("a", { href: "#time" }, h("span", { class: "i" }, "📱"), h("div", null, h("b", null, "Celular do time"), h("span", { class: "muted" }, "Responder, ver a mímica e receber missões"))),
         h("a", { href: "#placar" }, h("span", { class: "i" }, "🏆"), h("div", null, h("b", null, "Placar ao vivo"), h("span", { class: "muted" }, "Quem está na frente agora"))),
         h("a", { href: "#tv" }, h("span", { class: "i" }, "📺"), h("div", null, h("b", null, "Telão"), h("span", { class: "muted" }, "Abrir na TV ou no notebook"))),
-        h("a", { href: "#juiza" }, h("span", { class: "i" }, "⚖️"), h("div", null, h("b", null, "Juíza"), h("span", { class: "muted" }, "Só pra Luli")))));
+        h("a", { href: "#juiza" }, h("span", { class: "i" }, "⚖️"), h("div", null, h("b", null, "Juíza"), h("span", { class: "muted" }, "Só pra Luli")))),
+      h("div", { style: "margin-top:16px" }, cronogramaCard()));
   }
   function viewCodigo(msg) {
     const inp = h("input", { value: S.code || "", placeholder: "Ex.: NATAL", autocapitalize: "characters", maxlength: "8", "aria-label": "Código da sala" });
@@ -410,7 +459,8 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
       h("div", { class: "row" }, h("a", { href: "#", class: "muted" }, "‹ Início"), h("span", { class: "grow" }), h("button", { class: "ghost small", onclick: trocarSala }, "Sala " + S.code + " · trocar")),
       h("h1", null, "Placar ao vivo"), placarLista(false),
       ult.length ? h("div", { class: "card" }, h("h3", { style: "margin-bottom:6px" }, "Últimos pontos"),
-        h("ul", { class: "list" }, ult.map((p) => { const t = timeById(p.time_id); return h("li", null, h("span", { class: "grow" }, p.motivo), h("b", { style: "color:" + corDe(t) }, (p.valor > 0 ? "+" : "") + p.valor + " " + (t ? emojiDe(t) : ""))); }))) : null);
+        h("ul", { class: "list" }, ult.map((p) => { const t = timeById(p.time_id); return h("li", null, h("span", { class: "grow" }, p.motivo), h("b", { style: "color:" + corDe(t) }, (p.valor > 0 ? "+" : "") + p.valor + " " + (t ? emojiDe(t) : ""))); }))) : null,
+      cronogramaCard());
   }
 
   /* ---------- celular do time ---------- */
@@ -523,9 +573,9 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
         if (nova && aberta) ding();
         const porOpcao = {}; S.respostas.forEach((r) => { (porOpcao[r.resposta] = porOpcao[r.resposta] || []).push(timeById(r.time_id)); });
         return h("div", null, h("div", { class: "kicker center", style: "font-size:2.2vh" }, "Quiz da família · pergunta " + (e.idx + 1)),
-          h("p", { class: "tv-big", style: "font-size:6vh;margin-top:1vh" }, q.pergunta),
+          h("p", { class: "tv-big" + (q.pergunta.length > 90 ? " q-longa" : ""), style: "font-size:6vh;margin-top:1vh" }, q.pergunta),
           aberta ? h("p", { class: "tv-cd", style: "font-size:6vh;margin-top:2vh" }, cd(e.fim)) : null,
-          h("div", { class: "tv-opts" }, q.opcoes.map((o, i) => {
+          h("div", { class: "tv-opts" + (q.opcoes.some((o) => o.length > 45) ? " longo" : "") + (q.opcoes.length > 4 ? " cinco" : "") }, q.opcoes.map((o, i) => {
             let cls = "tv-opt"; if (e.revelado) cls += i === q.correta ? " right" : " wrong";
             return h("div", { class: cls }, h("span", { class: "l L" + i }, LETRAS[i]), o, e.revelado ? h("span", { class: "who" }, (porOpcao[String(i)] || []).filter(Boolean).map(emojiDe).join(" ")) : null);
           })),
@@ -584,6 +634,11 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
           h("div", { class: "podium" }, ordem.map((t) => { const pos = tt.indexOf(t) + 1;
             const p = h("div", { class: "pod p" + pos }, h("h2", null, emojiDe(t) + " " + t.nome), h("div", { class: "faces" }, t.membros.map((m) => av(m, "", t.cor))), h("p", { class: "tot" }, t.total + " pontos"), h("div", { class: "block" }, pos + "º"));
             p.style.setProperty("--c", t.cor); return p; })));
+      }
+      case "cronograma": {
+        const lista = C.cronograma || [];
+        return h("div", null, h("p", { class: "tv-big", style: "font-size:5vh" }, "Cronograma do dia 25"),
+          h("div", { class: "tv-crono" }, lista.map((it, i) => h("div", { class: "it " + cronoEstado(it, i, lista) }, h("b", null, it.hora), h("span", null, (it.refeicao ? "🍽️ " : "") + it.titulo)))));
       }
       default:
         return h("div", { class: "center" }, h("img", { src: "capa.jpg", alt: "", style: "height:42vh;border-radius:3vh;box-shadow:0 0 0 .6vh var(--bg),0 0 0 1.2vh var(--gold)" }),
@@ -670,7 +725,7 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
   function jTelao() {
     const b = (tela, nome, desc) => h("button", { class: "big" + (estado().tela === tela ? " gold" : ""), style: "flex-direction:column;align-items:flex-start", onclick: () => setEstado({ tela }, true) }, nome, h("span", { class: "muted", style: "font-weight:400;font-size:.9rem" }, desc));
     return h("div", { class: "stack" }, h("p", { class: "muted" }, "O que aparece na TV agora. Os jogos também mudam a TV sozinhos quando tu abre uma rodada."),
-      b("inicio", "Tela inicial", "Capa e código da sala"), b("placar", "Placar", "Pontos de cada time"), b("sorteio", "Times", "Mostra os times de novo"), b("podio", "🏆 Pódio final", "Revela o campeão com festa. Usar só no fim!"));
+      b("inicio", "Tela inicial", "Capa e código da sala"), b("placar", "Placar", "Pontos de cada time"), b("cronograma", "Cronograma", "Programação do dia, com o horário de agora em destaque"), b("sorteio", "Times", "Mostra os times de novo"), b("podio", "🏆 Pódio final", "Revela o campeão com festa. Usar só no fim!"));
   }
 
   // Quiz
@@ -777,6 +832,13 @@ body.tv main { max-width: none; height: 100vh; padding: 3vh 4vw; display: flex; 
             h("button", { class: "ghost small", onclick: () => { (copos[t.id] || []).pop(); render(); } }, "Desfazer")),
           (copos[t.id] || []).length ? h("p", { class: "muted", style: "margin-top:6px" }, "Acertos: " + copos[t.id].join(" + ")) : null)),
         h("button", { class: "gold", onclick: () => { const rk = S.times.slice().sort((a, b) => soma(b) - soma(a)); if (rk.length > 1 && soma(rk[0]) === soma(rk[1])) toast("Atenção: empate no 1º lugar"); lancar(rk, soma); } }, "Lançar pontos e mostrar na TV")));
+    } else if (prova.tipo === "vencedor") {
+      const val = C.pontos.chocolate || 3;
+      parts.push(h("div", { class: "card stack" }, h("h3", null, prova.nome), h("p", { class: "muted" }, "Toque no time de quem conseguiu abrir o chocolate (+" + val + "). Esse time come a sobremesa do almoço primeiro."),
+        teamBtns((t) => {
+          if (jaLancado(prova.nome + " ·") && !confirm("Já tem pontos dessa prova. Lançar de novo?")) return;
+          run(async () => { await DB.addPontos([pts(t.id, val, "prova", prova.nome + " · abriu o chocolate")]); await DB.estado(S.code, { tela: "prova", prova: prova.id, ranking: [{ time_id: t.id, pos: 1, pts: val }], t: Date.now() }); }, "+" + val + " pro " + t.nome + "!");
+        }, (t) => emojiDe(t) + " " + t.nome + " abriu")));
     } else if (prova.tipo === "dorminhoco") {
       parts.push(h("div", { class: "card stack" }, h("h3", null, "Dorminhoco"), h("p", { class: "muted" }, "Toque no time de quem bateu primeiro em cada partida (+" + C.pontos.dorminhoco + ")."),
         teamBtns((t) => run(() => DB.addPontos([pts(t.id, C.pontos.dorminhoco, "prova", "Dorminhoco · partida vencida")]), "+" + C.pontos.dorminhoco + " pro " + t.nome), (t) => emojiDe(t) + " " + t.nome + " bateu")));
