@@ -96,10 +96,30 @@ window.CONTEUDO = {
   ],
 
   // TORTA NA CARA
-  // Troque pelas perguntas da família. A resposta aparece só no celular da juíza.
+  // Perguntas gerais. A resposta aparece só no celular da juíza.
   torta: [
-    { pergunta: "EXEMPLO: Qual a cor da roupa do Papai Noel?", resposta: "Vermelha" },
-    { pergunta: "EXEMPLO: O que o Papai Noel desce pra entregar os presentes?", resposta: "A chaminé" }
+    { pergunta: "Qual é o nome da rena de nariz vermelho do Papai Noel?", resposta: "Rudolph" },
+    { pergunta: "Quantas patas tem uma aranha?", resposta: "8" },
+    { pergunta: "Qual é a capital do Rio Grande do Sul?", resposta: "Porto Alegre" },
+    { pergunta: "Quantos meses do ano têm 28 dias?", resposta: "Todos (pegadinha!)" },
+    { pergunta: "Qual é o maior planeta do Sistema Solar?", resposta: "Júpiter" },
+    { pergunta: "Que cor se forma misturando azul com amarelo?", resposta: "Verde" },
+    { pergunta: "Em que país fica a Torre Eiffel?", resposta: "França" },
+    { pergunta: "Quantos minutos tem uma hora e meia?", resposta: "90" },
+    { pergunta: "Quantos jogadores de cada time ficam em quadra no vôlei?", resposta: "6" },
+    { pergunta: "Qual é o maior oceano do mundo?", resposta: "Oceano Pacífico" },
+    { pergunta: "Segundo a Bíblia, em que cidade Jesus nasceu?", resposta: "Belém" },
+    { pergunta: "Quem pintou a Mona Lisa?", resposta: "Leonardo da Vinci" },
+    { pergunta: "Quantos lados tem um hexágono?", resposta: "6" },
+    { pergunta: "Qual é o maior mamífero do mundo?", resposta: "Baleia-azul" },
+    { pergunta: "Qual fruta é a base do guacamole?", resposta: "Abacate" },
+    { pergunta: "Em que mês se comemora o Dia das Crianças no Brasil?", resposta: "Outubro" },
+    { pergunta: "Qual é o planeta mais perto do Sol?", resposta: "Mercúrio" },
+    { pergunta: "Qual é a montanha mais alta do mundo?", resposta: "Monte Everest" },
+    { pergunta: "Em que ano o Brasil ganhou a última Copa do Mundo?", resposta: "2002" },
+    { pergunta: "Quantas cores tem o arco-íris?", resposta: "7" },
+    { pergunta: "Um avião cai bem na fronteira entre o Brasil e a Argentina. Onde enterram os sobreviventes?", resposta: "Em lugar nenhum: sobrevivente não se enterra (pegadinha!)" },
+    { pergunta: "Quantos ossos tem o corpo humano adulto?", resposta: "206" }
   ],
 
   // QUEM É MAIS...? (sem pontos)
