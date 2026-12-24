@@ -147,15 +147,19 @@ window.CONTEUDO = {
 
   // MISSÕES SURPRESA
   missoes: [
-    "Dar um abraço no Opa",
-    "Dar um abraço na Oma",
-    "Ajudar o Opa em alguma tarefa",
-    "Ajudar a Oma em alguma tarefa",
-    "Ouvir uma história do Opa ou da Oma",
-    "Tirar uma foto do time com o Opa e a Oma",
-    "Descobrir algo novo sobre o Juan ou o Alessandro",
-    "Tirar uma foto com alguém da família que vocês conhecem menos",
-    "Ajudar na preparação da ceia",
+    "Dar um abraço de 10 segundos no Opa",
+    "Dar um abraço de 10 segundos na Oma",
+    "Ajudar o Opa em alguma tarefa (ele confirma pra juíza)",
+    "Ajudar a Oma em alguma tarefa na cozinha",
+    "Pedir pro Opa ou pra Oma contar a história de um Natal antigo e ouvir até o fim",
+    "Tirar uma selfie do time inteiro com o Opa e a Oma",
+    "Descobrir 3 coisas sobre o Juan que ninguém do time sabia",
+    "Descobrir 3 coisas sobre o Alessandro que ninguém do time sabia",
+    "Tirar uma foto fazendo careta com alguém de outro time",
+    "Cantar o refrão de uma música de Natal pra alguém de outro time",
+    "Fazer um elogio sincero pra cada pessoa de outro time",
+    "Ensinar o grito de guerra do time pra alguém de outro time",
+    "Ajudar a pôr a mesa ou a lavar a louça",
     "Ajudar a arrumar depois de uma prova"
   ]
 };
